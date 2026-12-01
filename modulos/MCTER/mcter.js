@@ -475,13 +475,15 @@
       <div class="seguimiento-resoluciones-mcter">
         <section class="bloque-proceso-mcter carga-resolucion-mcter">
           <div class="cabecera-bloque-mcter"><div><small>NUEVO REGISTRO</small><h3>Registrar resolución</h3></div><span>Base integrada</span></div>
-          <div class="form-resolucion-mcter">
+          <div class="form-resolucion-mcter form-resolucion-carga-mcter">
             <label>Número de resolución<input id="numeroResolucion" class="campo-modal-mcter" value="OSINERGMIN-184-2026"></label>
             <label>Fecha<input id="fechaResolucion" class="campo-modal-mcter" type="date" value="2026-07-18"></label>
+            <label class="boton-cargar-transferencias-mcter boton-cargar-resolucion-mcter">Subir archivo<input id="archivoTransferenciasMcter" type="file" accept="application/pdf"></label>
+            <button class="boton-proceso-mcter boton-procesamiento-carga-mcter" type="button" data-procesar-carga>Procesamiento de carga</button>
           </div>
         </section>
         <section class="bloque-proceso-mcter transferencias-mcter">
-          <div class="cabecera-bloque-mcter"><div><small>PROGRAMACIÓN DE TRANSFERENCIAS</small><h3>Montos mensuales por empresa</h3></div><div class="acciones-cabecera-transferencias-mcter"><label class="boton-cargar-transferencias-mcter">Subir archivo<input id="archivoTransferenciasMcter" type="file" accept="application/pdf"></label><button type="button" data-agregar-fila-desembolso>Agregar empresa</button></div></div>
+          <div class="cabecera-bloque-mcter"><div><small>PROGRAMACIÓN DE TRANSFERENCIAS</small><h3>Montos mensuales por empresa</h3></div><button type="button" data-agregar-fila-desembolso>Agregar empresa</button></div>
           <div class="configuracion-transferencias-mcter">
             <label>Período desde<input id="periodoInicioTransferenciasMcter" class="campo-modal-mcter" type="date" value="2026-02-04"></label>
             <label>Período hasta<input id="periodoFinTransferenciasMcter" class="campo-modal-mcter" type="date" value="2026-04-30"></label>
@@ -605,6 +607,7 @@
     if(evento.target.closest('[data-eliminar-beneficiario-fila]')) evento.target.closest('tr')?.remove();
     if(evento.target.closest('[data-agregar-fila-desembolso]')) {agregarFilaTransferenciaMcter();actualizarTransferenciasMcter();}
     if(evento.target.closest('[data-eliminar-fila-desembolso]')) {const fila=evento.target.closest('tr');if(fila&&$('filasTransferenciasMcter').rows.length>1)fila.remove();actualizarTransferenciasMcter();}
+    if(evento.target.closest('[data-procesar-carga]')) {const archivo=$('archivoTransferenciasMcter');if(!archivo.files.length){archivo.click();return;}leerPdfTransferenciasMcter(archivo.files[0]);}
   });
   elementos.modalProceso.addEventListener('input',function(evento){if(evento.target.matches('.monto-transferencia-mcter,.fecha-transferencia-mcter'))actualizarTransferenciasMcter();});
   elementos.modalProceso.addEventListener('change',function(evento){if(evento.target.id==='archivoTransferenciasMcter')leerPdfTransferenciasMcter(evento.target.files[0]);if(evento.target.id==='archivoBeneficiariosMcter'){const nombre=$('nombreArchivoBeneficiariosMcter');if(nombre)nombre.textContent=evento.target.files[0]?.name||'XLSX o XLS · Ningún archivo seleccionado';leerExcelBeneficiariosMcter(evento.target.files[0]);}});
