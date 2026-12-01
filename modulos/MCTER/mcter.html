@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
   <link rel="stylesheet" href="../../estilos_generales.css?v=20261022-4">
   <link rel="stylesheet" href="../../estilos_asistente_ia.css?v=20260813-3">
-  <link rel="stylesheet" href="estilos_mcter.css?v=20261127-2">
+  <link rel="stylesheet" href="estilos_mcter.css?v=20261201-2">
 <link rel="stylesheet" href="../../temas.css?v=20260907-2">
 </head>
 <body class="pagina-mcter">
@@ -151,7 +151,7 @@
     <button class="abrir-herramientas-mcter boton-herramientas-icono" id="abrirHerramientasMcter" type="button" aria-expanded="false" aria-label="Abrir herramientas" title="Herramientas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4.2 4.2 0 0 0-5.4 5.4L3.8 17.2a2.1 2.1 0 0 0 3 3l5.5-5.5a4.2 4.2 0 0 0 5.4-5.4l-2.6 2.6-3-3 2.6-2.6Z"/></svg></button>
     <div class="panel-herramientas-mcter" id="panelHerramientasMcter" hidden>
       <div class="pagina-herramientas-mcter activa" data-pagina="1"><button data-tool="seleccionar" title="Seleccionar"><svg viewBox="0 0 24 24"><path d="M5 3.5 18.5 13l-6 1-3 5.5L5 3.5Z"/></svg></button><button data-tool="poligono" title="Polígono"><svg viewBox="0 0 24 24"><path d="m6 5 12 3-2 11-12-4L6 5Z"/><circle cx="6" cy="5" r="1.5"/><circle cx="18" cy="8" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg></button><button data-tool="circulo" title="Círculo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></button><i></i><button data-tool="carrusel" title="Más herramientas"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button><button data-tool="ampliar" title="Ampliar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5M10.5 7.5v6M7.5 10.5h6"/></svg></button><button data-tool="mover" title="Mover"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3 9.5 5.5M12 3l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5"/></svg></button></div>
-      <div class="pagina-herramientas-mcter" data-pagina="2"><button data-tool="dger" title="Seguimiento de resoluciones"><span>DGER</span></button><button data-tool="nuevo-punto" title="Nuevo punto"><svg viewBox="0 0 24 24"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/><path d="M12 5v2M12 13v2M7 10h2M15 10h2"/></svg></button><i></i><button data-tool="carrusel" title="Volver"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button><button data-tool="ampliar" title="Ampliar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5M10.5 7.5v6M7.5 10.5h6"/></svg></button><button data-tool="mover" title="Mover"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3 9.5 5.5M12 3l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5"/></svg></button></div>
+      <div class="pagina-herramientas-mcter" data-pagina="2"><button data-tool="dger" title="Seguimiento de resoluciones"><span>DGER</span></button><button data-tool="beneficiario" title="Cargar beneficiarios" aria-label="Cargar beneficiarios"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0M18 6v5M15.5 8.5h5"/></svg></button><i></i><button data-tool="carrusel" title="Volver"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg></button><button data-tool="ampliar" title="Ampliar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5M10.5 7.5v6M7.5 10.5h6"/></svg></button><button data-tool="mover" title="Mover"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3 9.5 5.5M12 3l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5"/></svg></button></div>
     </div>
   </div>
 
@@ -180,7 +180,7 @@
   <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="../../scripts_generales.js?v=20261022-5"></script>
-  <script src="mcter.js?v=20261127-3"></script>
+  <script src="mcter.js?v=20261201-2"></script>
 <script src="../../asistente_ia.js?v=20260813-3"></script>
 </body>
 </html>
