@@ -43,7 +43,8 @@
     proyectos: ['Proyectos', 'Estructura transversal para organizar programas, módulos y equipos responsables.'],
     satcontrol: ['SATCONTROL centralizado', ''],
     modulo: ['SATCONTROL del módulo', 'Vista operativa integrada sin abandonar el entorno de Administración.'],
-    usuarios: ['Administración de Usuarios', 'Creación, búsqueda, perfiles y control del estado de las cuentas.']
+    usuarios: ['Administración de Usuarios', 'Creación, búsqueda, perfiles y control del estado de las cuentas.'],
+    sms: ['Dashboard SMS', 'Control de envíos, mensajes disponibles y campañas masivas.']
   };
   const CAPAS_POR_MODULO = {
     'vale-fise': [
@@ -367,7 +368,6 @@
       prepararSelectores();
       renderizarMenuModulos();
       renderizarInicio();
-      renderizarProyectos();
       prepararEventos();
       cerrarGruposMenu();
       history.replaceState(null, '', '#satcontrol');
@@ -488,15 +488,44 @@
   }
 
   function prepararSelectores() {
-    const selectorPerfilFormulario = $('[name="perfil"]');
-    const selectorRegionFormulario = $('[name="region"]');
-    PERFILES.forEach(perfil => selectorPerfilFormulario.add(new Option(perfil, perfil)));
-    REGIONES_USUARIO.forEach(region => selectorRegionFormulario.add(new Option(region, region)));
-    llenarSelect($('#filtrarPerfil'), PERFILES, 'Todos los perfiles');
-    llenarSelect($('#filtrarRegion'), REGIONES_USUARIO, 'Todas las regiones');
+    llenarSelect($('#departamentoUsuario'), Object.keys(UBICACIONES_PROYECTO), 'Seleccione un departamento');
+    actualizarProvinciasUsuario();
+    renderizarProgramasUsuario();
+    llenarSelect($('#filtrarPerfil'), estado.datos.modulos.map(modulo => ({ valor: modulo.nombre, texto: modulo.nombre })), 'Todos los programas');
+    llenarSelect($('#filtrarRegion'), Object.keys(UBICACIONES_PROYECTO), 'Todos los departamentos');
     llenarSelect($('#filtroModulo'), estado.datos.modulos.map(modulo => ({ valor: modulo.id, texto: modulo.nombre })), 'Todos los módulos');
     llenarSelect($('#filtroProyecto'), estado.datos.proyectos.map(proyecto => ({ valor: proyecto.id, texto: proyecto.nombre })), 'Todos los proyectos');
     actualizarOpcionesGeograficas();
+  }
+
+  function renderizarProgramasUsuario() {
+    $('#programasUsuario').innerHTML = estado.datos.modulos.map(modulo => `
+      <label><input type="checkbox" name="programas" value="${textoSeguro(modulo.nombre)}"><span>${textoSeguro(modulo.nombre)}</span></label>
+    `).join('');
+    $('#programasUsuario').addEventListener('change', actualizarTextoProgramasUsuario);
+  }
+
+  function actualizarTextoProgramasUsuario() {
+    const seleccionados = $$('[name="programas"]:checked').map(input => input.value);
+    $('#textoProgramasUsuario').textContent = seleccionados.length ? seleccionados.join(', ') : 'Seleccionar programas o proyectos';
+  }
+
+  function actualizarProvinciasUsuario() {
+    const departamento = $('#departamentoUsuario').value;
+    const provincias = Object.keys(UBICACIONES_PROYECTO[departamento] || {});
+    const selector = $('#provinciaUsuario');
+    llenarSelect(selector, provincias, 'Seleccione una provincia', false);
+    selector.disabled = !provincias.length;
+    actualizarDistritosUsuario();
+  }
+
+  function actualizarDistritosUsuario() {
+    const departamento = $('#departamentoUsuario').value;
+    const provincia = $('#provinciaUsuario').value;
+    const distritos = (UBICACIONES_PROYECTO[departamento] || {})[provincia] || [];
+    const selector = $('#distritoUsuario');
+    llenarSelect(selector, distritos, 'Seleccione un distrito', false);
+    selector.disabled = !distritos.length;
   }
 
   function llenarSelect(select, opciones, etiquetaVacia, conservar = true) {
@@ -513,7 +542,7 @@
 
   function renderizarMenuModulos() {
     const contenedor = $('#enlacesModulosMenu');
-    contenedor.innerHTML = estado.datos.modulos.map(modulo => {
+    const modulos = estado.datos.modulos.map(modulo => {
       const secciones = SECCIONES_MODULO[modulo.id] || [{ id: 'satcontrol', nombre: 'SATCONTROL', icono: 'mapa' }];
       const opciones = secciones.map(seccion => `
           <button class="opcion-arbol-admin" type="button"
@@ -534,6 +563,14 @@
         <div class="contenido-acordeon-admin">${opciones}</div>
       </section>`;
     }).join('');
+    contenedor.innerHTML = `
+      <section class="acordeon-admin acordeon-operaciones-admin" data-grupo-admin="operaciones">
+        <button class="cabecera-acordeon-admin" type="button" data-alternar-grupo="operaciones" aria-expanded="false">
+          <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="7" cy="7" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="17" cy="17" r="1"/></svg></span>
+          <span>Operaciones</span><i aria-hidden="true"></i>
+        </button>
+        <div class="contenido-acordeon-admin">${modulos}</div>
+      </section>`;
   }
 
   function iconoSeccionModulo(tipo) {
@@ -572,7 +609,6 @@
       ['◇', 'Proyectos en ejecución', `${estado.datos.proyectos.filter(p => p.estado === 'En ejecución').length} iniciativas activas`],
       ['◎', 'Cuentas deshabilitadas', `${estado.usuarios.filter(u => u.estado === 'Deshabilitado').length} requieren revisión`]
     ].map(([icono, titulo, detalle]) => `<div class="actividad-item"><i>${icono}</i><span><b>${titulo}</b><small>${detalle}</small></span></div>`).join('');
-    $('#proyectosResumen').innerHTML = estado.datos.proyectos.map(proyecto => plantillaProyectoMini(proyecto)).join('');
   }
 
   function plantillaProyectoMini(proyecto) {
@@ -585,6 +621,8 @@
   }
 
   function renderizarProyectos() {
+    const cuerpo = $('#cuerpoProyectos');
+    if (!cuerpo) return;
     const consulta = normalizar(estado.busquedaProyectos);
     const filtrados = estado.datos.proyectos.filter(proyecto => !consulta || normalizar(
       `${proyecto.codigo} ${proyecto.nombre} ${proyecto.estado} ${proyecto.tipo || ''}`
@@ -593,7 +631,7 @@
     estado.paginaProyectos = Math.min(estado.paginaProyectos, totalPaginas);
     const inicio = (estado.paginaProyectos - 1) * estado.porPaginaProyectos;
     const pagina = filtrados.slice(inicio, inicio + estado.porPaginaProyectos);
-    $('#cuerpoProyectos').innerHTML = pagina.length ? pagina.map(proyecto => {
+    cuerpo.innerHTML = pagina.length ? pagina.map(proyecto => {
       const cantidadBeneficiarios = Number(proyecto.beneficiariosCount ?? proyecto.beneficiarios?.length ?? 0);
       const claseEstado = normalizar(proyecto.estado).replace(/\s+/g, '-');
       return `<tr>
@@ -607,9 +645,12 @@
         <td><button class="boton-tabla-proyecto" type="button" data-editar-proyecto="${textoSeguro(proyecto.id)}">Editar</button></td>
       </tr>`;
     }).join('') : '<tr><td colspan="8">No se encontraron proyectos con el nombre o código indicado.</td></tr>';
-    $('#paginaProyectoActual').textContent = `Página ${estado.paginaProyectos} de ${totalPaginas}`;
-    $('#paginaProyectoAnterior').disabled = estado.paginaProyectos === 1;
-    $('#paginaProyectoSiguiente').disabled = estado.paginaProyectos === totalPaginas;
+    const paginaActual = $('#paginaProyectoActual');
+    const anterior = $('#paginaProyectoAnterior');
+    const siguiente = $('#paginaProyectoSiguiente');
+    if (paginaActual) paginaActual.textContent = `Página ${estado.paginaProyectos} de ${totalPaginas}`;
+    if (anterior) anterior.disabled = estado.paginaProyectos === 1;
+    if (siguiente) siguiente.disabled = estado.paginaProyectos === totalPaginas;
   }
 
   function cambiarPaginaProyectos(direccion) {
@@ -714,16 +755,7 @@
     $$('[data-accion-admin]').forEach(boton => boton.addEventListener('click', () => {
       const accion = boton.dataset.accionAdmin;
       $$('[data-accion-admin]').forEach(opcion => opcion.classList.toggle('activo', opcion === boton));
-      if (accion === 'crear-proyecto') {
-        navegar('proyectos');
-        abrirNuevoProyecto();
-      } else if (accion === 'listar-proyectos') {
-        navegar('proyectos');
-        renderizarProyectos();
-      } else if (accion === 'eliminar-proyectos') {
-        navegar('proyectos');
-        abrirEliminarProyecto();
-      } else if (accion === 'crear-usuario') {
+      if (accion === 'crear-usuario') {
         navegar('usuarios');
         cambiarPestanaUsuarios('crear');
       } else if (accion === 'listar-usuarios') {
@@ -731,18 +763,24 @@
         cambiarPestanaUsuarios('lista');
       }
     }));
+    $$('[data-accion-mensajeria]').forEach(boton => boton.addEventListener('click', () => {
+      $$('[data-accion-mensajeria]').forEach(opcion => opcion.classList.toggle('activo', opcion === boton));
+      if (boton.dataset.accionMensajeria === 'sms') navegar('sms');
+      else notificar('El panel de correo estará disponible próximamente.', 'info');
+    }));
+    $('#botonSmsMasivos')?.addEventListener('click', () => notificar('Aquí podrás preparar una campaña de SMS masiva.', 'info'));
     $$('[data-ir-vista]').forEach(boton => boton.addEventListener('click', () => navegar(boton.dataset.irVista)));
     $$('[data-pestana-usuario]').forEach(boton => boton.addEventListener('click', () => cambiarPestanaUsuarios(boton.dataset.pestanaUsuario)));
-    $('#botonNuevoProyecto').addEventListener('click', abrirNuevoProyecto);
-    $('#buscarProyecto').addEventListener('input', evento => {
+    $('#botonNuevoProyecto')?.addEventListener('click', abrirNuevoProyecto);
+    $('#buscarProyecto')?.addEventListener('input', evento => {
       estado.busquedaProyectos = evento.target.value;
       estado.paginaProyectos = 1;
       renderizarProyectos();
     });
-    $('#paginaProyectoAnterior').addEventListener('click', () => cambiarPaginaProyectos(-1));
-    $('#paginaProyectoSiguiente').addEventListener('click', () => cambiarPaginaProyectos(1));
-    $('#exportarProyectosExcel').addEventListener('click', exportarProyectosExcel);
-    $('#cuerpoProyectos').addEventListener('click', manejarAccionProyecto);
+    $('#paginaProyectoAnterior')?.addEventListener('click', () => cambiarPaginaProyectos(-1));
+    $('#paginaProyectoSiguiente')?.addEventListener('click', () => cambiarPaginaProyectos(1));
+    $('#exportarProyectosExcel')?.addEventListener('click', exportarProyectosExcel);
+    $('#cuerpoProyectos')?.addEventListener('click', manejarAccionProyecto);
     $('#formularioEliminarProyecto').addEventListener('submit', eliminarProyecto);
     $('#codigoEliminarProyecto').addEventListener('input', actualizarVistaPreviaEliminacion);
     $('#marcoModuloAdmin').addEventListener('load', prepararModuloIntegrado);
@@ -750,7 +788,9 @@
     prepararFormularioProyecto();
     $$('[data-cerrar-modal]').forEach(boton => boton.addEventListener('click', () => cerrarModal(boton.dataset.cerrarModal)));
     $('#formularioCrearUsuario').addEventListener('submit', crearUsuario);
-    $('[data-ver-clave]').addEventListener('click', alternarClave);
+    $('#formularioCrearUsuario').addEventListener('reset', () => setTimeout(actualizarProvinciasUsuario));
+    $('#departamentoUsuario').addEventListener('change', actualizarProvinciasUsuario);
+    $('#provinciaUsuario').addEventListener('change', actualizarDistritosUsuario);
     $('#filtrosUsuarios').addEventListener('input', () => { estado.paginaUsuarios = 1; renderizarUsuarios(); });
     $('#filtrosUsuarios').addEventListener('change', () => { estado.paginaUsuarios = 1; renderizarUsuarios(); });
     $('#filtrosUsuarios').addEventListener('reset', () => setTimeout(() => { estado.paginaUsuarios = 1; renderizarUsuarios(); }));
@@ -911,10 +951,16 @@
     grupo.classList.add('abierto');
     const boton = $('[data-alternar-grupo]', grupo);
     if (boton) boton.setAttribute('aria-expanded', 'true');
+    const grupoPadre = grupo.parentElement?.closest('.acordeon-admin');
+    if (grupoPadre) {
+      grupoPadre.classList.add('abierto');
+      $('[data-alternar-grupo]', grupoPadre)?.setAttribute('aria-expanded', 'true');
+    }
   }
 
   function cerrarGruposMenu(excepto = null) {
-    $$('.acordeon-admin').forEach(grupo => {
+    const contenedor = excepto ? excepto.parentElement : $('.arbol-admin');
+    $$('.acordeon-admin', contenedor).forEach(grupo => {
       if (grupo === excepto) return;
       grupo.classList.remove('abierto');
       const boton = $('[data-alternar-grupo]', grupo);
@@ -1274,6 +1320,8 @@
     const boton = evento.submitter;
     const formulario = new FormData(evento.currentTarget);
     const datosUsuario = Object.fromEntries(formulario.entries());
+    datosUsuario.programas = formulario.getAll('programas');
+    if (!datosUsuario.programas.length) return notificar('Seleccione al menos un programa o proyecto.', 'error');
     boton.disabled = true;
     boton.textContent = 'Guardando…';
     try {
@@ -1307,18 +1355,20 @@
       notificar(error.message, 'error');
     } finally {
       boton.disabled = false;
-      boton.innerHTML = '<span>＋</span> Crear usuario';
+      boton.innerHTML = '<span>✉</span> Enviar credenciales al usuario';
     }
   }
 
   function crearUsuarioLocal(datos) {
-    const correo = datos.correo.trim().toLowerCase();
-    if (estado.usuarios.some(usuario => usuario.correo.toLowerCase() === correo)) throw new Error('Ya existe un usuario con ese correo.');
+    const correoPersonal = datos.correoPersonal.trim().toLowerCase();
+    const correoFise = datos.correoFise.trim().toLowerCase();
+    if (estado.usuarios.some(usuario => (usuario.correoFise || usuario.correo).toLowerCase() === correoFise)) throw new Error('Ya existe un usuario con ese correo FISE.');
     return {
       id: `USR-${String(Date.now()).slice(-8)}`,
-      nombres: datos.nombres.trim(), apellidos: datos.apellidos.trim(), direccion: datos.direccion.trim(),
-      correo, telefono: datos.telefono.trim(), region: datos.region, perfil: datos.perfil,
-      claveConfigurada: Boolean(datos.contrasena), estado: 'Habilitado', creado: new Date().toISOString()
+      nombres: datos.nombres.trim(), apellidos: datos.apellidos.trim(), direccion: datos.ubicacion.trim(), ubicacion: datos.ubicacion.trim(),
+      departamento: datos.departamento, provincia: datos.provincia, distrito: datos.distrito, region: datos.departamento,
+      correo: correoFise, correoPersonal, correoFise, programas: datos.programas, perfil: datos.programas.join(', '), telefono: datos.telefono.trim(),
+      claveConfigurada: true, estado: 'Habilitado', creado: new Date().toISOString()
     };
   }
 
@@ -1331,15 +1381,17 @@
   function renderizarUsuarios() {
     if (!estado.usuarios.length && !estado.datos) return;
     const busqueda = normalizar($('#buscarUsuario').value);
-    const perfil = $('#filtrarPerfil').value;
+    const programa = $('#filtrarPerfil').value;
     const region = $('#filtrarRegion').value;
     const estadoFiltro = $('#filtrarEstado').value;
     estado.usuariosFiltrados = estado.usuarios.filter(usuario => {
-      const coincideTexto = !busqueda || normalizar(`${usuario.nombres} ${usuario.apellidos} ${usuario.correo}`).includes(busqueda);
-      return coincideTexto && (!perfil || usuario.perfil === perfil) && (!region || usuario.region === region) && (!estadoFiltro || usuario.estado === estadoFiltro);
+      const coincideTexto = !busqueda || normalizar(`${usuario.nombres} ${usuario.apellidos} ${usuario.correoPersonal || ''} ${usuario.correoFise || usuario.correo}`).includes(busqueda);
+      return coincideTexto && (!programa || programasUsuario(usuario).includes(programa)) && (!region || usuario.region === region) && (!estadoFiltro || usuario.estado === estadoFiltro);
     }).sort((a, b) => {
       const campo = estado.ordenUsuarios.campo;
-      return String(a[campo]).localeCompare(String(b[campo]), 'es', { sensitivity: 'base' }) * estado.ordenUsuarios.direccion;
+      const valorA = campo === 'programas' ? programasUsuario(a).join(', ') : campo === 'ubicacion' ? ubicacionUsuario(a) : a[campo];
+      const valorB = campo === 'programas' ? programasUsuario(b).join(', ') : campo === 'ubicacion' ? ubicacionUsuario(b) : b[campo];
+      return String(valorA).localeCompare(String(valorB), 'es', { sensitivity: 'base' }) * estado.ordenUsuarios.direccion;
     });
     const totalPaginas = Math.max(1, Math.ceil(estado.usuariosFiltrados.length / estado.porPagina));
     estado.paginaUsuarios = Math.min(estado.paginaUsuarios, totalPaginas);
@@ -1351,13 +1403,18 @@
       return `<tr>
         <td><span class="usuario-identidad"><i class="usuario-avatar">${textoSeguro(iniciales)}</i><b>${textoSeguro(usuario.nombres)}</b></span></td>
         <td>${textoSeguro(usuario.apellidos)}</td>
-        <td>${textoSeguro(usuario.correo)}</td>
-        <td>${textoSeguro(usuario.region)}</td>
-        <td><span class="etiqueta-perfil">${textoSeguro(usuario.perfil)}</span></td>
+        <td>${textoSeguro(usuario.telefono)}</td>
+        <td>${textoSeguro(usuario.departamento || usuario.region || '—')}</td>
+        <td>${textoSeguro(usuario.provincia || '—')}</td>
+        <td>${textoSeguro(usuario.distrito || '—')}</td>
+        <td>${textoSeguro(ubicacionUsuario(usuario))}</td>
+        <td>${textoSeguro(usuario.correoPersonal || '—')}</td>
+        <td>${textoSeguro(usuario.correoFise || usuario.correo)}</td>
+        <td><span class="etiqueta-perfil">${textoSeguro(programasUsuario(usuario).join(', '))}</span></td>
         <td><span class="estado-usuario ${habilitado ? 'habilitado' : 'deshabilitado'}">${textoSeguro(usuario.estado)}</span></td>
         <td><button class="accion-estado ${habilitado ? 'deshabilitar' : 'habilitar'}" type="button" data-alternar-usuario="${usuario.id}">${habilitado ? 'Deshabilitar' : 'Habilitar'}</button></td>
       </tr>`;
-    }).join('') : '<tr><td colspan="7">No se encontraron usuarios con los filtros seleccionados.</td></tr>';
+    }).join('') : '<tr><td colspan="12">No se encontraron usuarios con los filtros seleccionados.</td></tr>';
     $('#contadorUsuarios').textContent = `${estado.usuariosFiltrados.length} usuarios`;
     $('#totalUsuariosPestana').textContent = estado.usuarios.length;
     const fin = Math.min(inicio + estado.porPagina, estado.usuariosFiltrados.length);
@@ -1369,6 +1426,16 @@
       estado.paginaUsuarios = Number(boton.dataset.pagina);
       renderizarUsuarios();
     }));
+  }
+
+  function programasUsuario(usuario) {
+    if (Array.isArray(usuario.programas) && usuario.programas.length) return usuario.programas;
+    return usuario.perfil ? [usuario.perfil] : [];
+  }
+
+  function ubicacionUsuario(usuario) {
+    const geografia = [usuario.departamento || usuario.region, usuario.provincia, usuario.distrito].filter(Boolean).join(' · ');
+    return usuario.ubicacion || usuario.direccion || geografia;
   }
 
   function ordenarUsuarios(campo) {
@@ -1816,7 +1883,6 @@
     $('#resumenMapaDescripcion').textContent = modulo ? modulo.descripcion : 'Integración transversal de todos los módulos.';
     $('#resumenMapaSobrelinea').textContent = modulo ? 'MÓDULO SELECCIONADO' : 'RESUMEN GENERAL';
     const departamentos = new Set(registros.map(r => r.departamento)).size;
-    const proyectos = new Set(registros.map(r => r.proyecto)).size;
     const empresas = new Set(registros.map(r => r.empresa)).size;
     const gruposModulo = agrupar(registros, 'modulo');
     const maximo = Math.max(1, ...Object.values(gruposModulo));
@@ -1828,7 +1894,6 @@
       <div class="kpis-mapa">
         <article><span>Registros visibles</span><strong>${registros.length}</strong></article>
         <article><span>Departamentos</span><strong>${departamentos}</strong></article>
-        <article><span>Proyectos</span><strong>${proyectos}</strong></article>
         <article><span>Empresas</span><strong>${empresas}</strong></article>
       </div>
       <section class="bloque-resumen"><h3>Distribución por módulo</h3><p>Registros incluidos en la vista actual.</p><div class="lista-distribucion">${distribucion || '<span>Sin registros para mostrar.</span>'}</div></section>

@@ -734,20 +734,50 @@ body:not(.vista-satcontrol-admin) .panel-herramientas-mapa { display: none !impo
 .pestanas-usuarios button.activa { color: #fff; background: #4e91b1; }
 .pestanas-usuarios span { display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 5px; border-radius: 999px; color: inherit; background: rgba(255,255,255,.2); font-size: .55rem; }
 .panel-usuario.activo { display: block; width: 100%; }
-.formulario-usuario { overflow: hidden; }
+.formulario-usuario { display: flex; flex-direction: column; min-height: calc(100vh - 500px); overflow: hidden; }
 .formulario-usuario .cabecera-tarjeta { padding: 18px 22px; }
 .paso-formulario { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: #4387a6; background: #e8f4f8; font-weight: 900; }
-.campos-usuario { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px 15px; padding: 19px 22px; }
+.campos-usuario { flex: 1; display: grid; align-content: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px 15px; padding: 19px 22px; }
 .campos-usuario label { display: grid; gap: 7px; color: #617087; font-size: .62rem; font-weight: 800; }
 .campos-usuario label > span:first-child { text-transform: uppercase; letter-spacing: .04em; }
 .campos-usuario .campo-ancho { grid-column: span 2; }
+.campos-usuario .ubicacion-usuario { grid-column: 1 / -1; }
 .campos-usuario small { color: #8390a2; font-size: .54rem; font-weight: 500; }
+.selector-programas { display: grid; gap: 7px; color: #617087; font-size: .62rem; font-weight: 800; }
+.selector-programas > span { text-transform: uppercase; letter-spacing: .04em; }
+.selector-programas details { position: relative; }
+.selector-programas summary { display: flex; align-items: center; justify-content: space-between; min-height: 43px; padding: 0 13px; border: 1px solid #cfdcea; border-radius: 11px; color: #34435a; background: #f6f9fc; cursor: pointer; list-style: none; }
+.selector-programas summary::-webkit-details-marker { display: none; }
+.selector-programas summary i { width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .18s ease; }
+.selector-programas details[open] summary { border-color: #63aaca; border-radius: 0 0 11px 11px; background: #fff; }
+.selector-programas details[open] summary i { transform: rotate(225deg) translate(-2px, -2px); }
+.lista-programas-desplegable { position: absolute; z-index: 30; bottom: 100%; display: grid; gap: 4px; width: 100%; max-height: 220px; padding: 8px; overflow-y: auto; border: 1px solid #63aaca; border-bottom: 0; border-radius: 11px 11px 0 0; background: #fff; box-shadow: 0 -12px 24px rgba(35, 63, 93, .16); }
+.lista-programas-desplegable label { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 7px; color: #43546c; font-size: .64rem; font-weight: 700; cursor: pointer; }
+.lista-programas-desplegable label:hover { background: #eef7fb; }
+.lista-programas-desplegable input { width: 15px; height: 15px; margin: 0; accent-color: #4a94b5; }
 .campo-clave { position: relative; }
 .campo-clave input { padding-right: 44px; }
 .campo-clave button { position: absolute; right: 5px; top: 5px; width: 32px; height: 32px; border: 0; border-radius: 8px; color: #63829b; background: #e9f1f6; }
 .acciones-formulario { display: flex; justify-content: flex-end; gap: 10px; padding: 14px 22px 18px; border-top: 1px solid #e3eaf1; background: #fbfcfe; }
 
 .tabla-usuarios { width: 100%; overflow: hidden; }
+.tablero-sms-admin { overflow: hidden; }
+.acciones-sms-admin { display: flex; justify-content: flex-end; padding: 16px 19px; border-bottom: 1px solid #dce6ef; }
+.kpis-sms-admin { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid #dce6ef; }
+.kpi-sms { position: relative; display: grid; justify-items: center; gap: 5px; min-height: 126px; padding: 21px 16px 16px; border-right: 1px solid #dce6ef; color: #33445c; text-align: center; }
+.kpi-sms:last-child { border-right: 0; }
+.kpi-sms span { font-size: .66rem; font-weight: 800; }
+.kpi-sms strong { font-size: 1.55rem; }
+.kpi-sms i { position: absolute; right: 28px; bottom: 45px; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: #fff; background: var(--sms-color); font-style: normal; font-size: 1.2rem; font-weight: 900; }
+.kpi-sms::after { content: ""; position: absolute; right: 20px; bottom: 31px; left: 20px; height: 2px; background: var(--sms-color); opacity: .8; }
+.kpi-sms.restante { --sms-color: #51aa66; }.kpi-sms.enviados { --sms-color: #56bdb8; }.kpi-sms.fallidos { --sms-color: #d64b42; }.kpi-sms.bloqueados { --sms-color: #9aa5b0; }
+.rejilla-sms-admin { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(280px, .85fr); gap: 18px; padding: 19px; background: #f7fafd; }
+.panel-sms-admin { min-height: 370px; border: 1px solid #dbe5ee; border-radius: 14px; background: #fff; box-shadow: 0 4px 12px rgba(35, 61, 91, .05); }
+.panel-sms-admin > header { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 16px 17px 10px; }
+.panel-sms-admin h3 { margin: 0; color: #315d91; font-size: .94rem; }.panel-sms-admin p { margin: 4px 0 0; color: #75869a; font-size: .61rem; }
+.rango-fechas-sms { display: flex; align-items: center; gap: 6px; }.rango-fechas-sms input { width: 124px; height: 34px; padding: 0 8px; border: 1px solid #d3e0ea; border-radius: 8px; color: #4c5d72; font: inherit; font-size: .59rem; }.rango-fechas-sms span { color: #90a0b2; }
+.grafico-linea-sms { position: relative; padding: 4px 14px 12px; }.grafico-linea-sms > span { position: absolute; inset: 49% 0 auto; z-index: 1; color: #8a98a9; font-size: .62rem; text-align: center; }.grafico-linea-sms svg { width: 100%; height: 280px; }.lineas-grafico-sms { fill: none; stroke: #e4ebf1; stroke-width: 1; }.linea-datos-sms { fill: none; stroke: #4e9ccd; stroke-width: 3; }.etiquetas-eje-sms text { fill: #8997a8; font: 12px Arial, sans-serif; }
+.estado-sms-vacio { display: grid; place-items: center; align-content: center; gap: 9px; min-height: 280px; color: #75869a; text-align: center; }.estado-sms-vacio i { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; background: #aab8c4; font-style: normal; font-weight: 900; }.estado-sms-vacio b { color: #52657b; font-size: .72rem; }.estado-sms-vacio span { font-size: .6rem; }
 .tabla-usuarios .cabecera-tarjeta { padding: 17px 20px; }
 .filtros-usuarios { display: grid; grid-template-columns: minmax(250px, 1.65fr) repeat(3, minmax(140px, .8fr)) auto; gap: 9px; align-items: center; padding: 12px 18px; border-block: 1px solid #e1e9f1; background: #fbfcfe; }
 .filtros-usuarios input, .filtros-usuarios select { width: 100%; height: 40px; border: 1px solid #cfdcea; border-radius: 10px; color: #34435a; background: #f6f9fc; padding: 0 11px; outline: 0; font-size: .65rem; }
@@ -755,7 +785,7 @@ body:not(.vista-satcontrol-admin) .panel-herramientas-mapa { display: none !impo
 .buscar-usuario b { position: absolute; top: 11px; left: 12px; color: #6d93aa; }
 .buscar-usuario input { padding-left: 35px; }
 .contenedor-tabla { width: 100%; overflow-x: auto; }
-.tabla-usuarios table { width: 100%; border-collapse: collapse; min-width: 900px; table-layout: fixed; }
+.tabla-usuarios table { width: 100%; border-collapse: collapse; min-width: 1750px; table-layout: auto; }
 .tabla-usuarios th { height: 42px; padding: 0 12px; text-align: left; color: #5f7892; background: #edf4f8; font-size: .56rem; letter-spacing: .04em; text-transform: uppercase; }
 .tabla-usuarios th button { padding: 0; border: 0; color: inherit; background: none; font-size: inherit; font-weight: 850; text-transform: inherit; }
 .tabla-usuarios th:nth-child(1) { width: 11%; }
@@ -1222,6 +1252,7 @@ body:not(.vista-satcontrol-admin) .panel-herramientas-mapa { display: none !impo
   .grupos-herramientas { grid-template-columns: 1fr; }
   .campos-usuario { grid-template-columns: 1fr; padding-inline: 15px; }
   .campos-usuario .campo-ancho { grid-column: auto; }
+  .campos-usuario .ubicacion-usuario { grid-column: auto; }
   .filtros-usuarios { grid-template-columns: 1fr; }
   .buscar-usuario { grid-column: auto; }
   .paginacion-tabla { align-items: flex-start; flex-direction: column; }

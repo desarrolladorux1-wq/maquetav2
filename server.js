@@ -64,23 +64,33 @@ function startServer(port = 3100) {
       leerCuerpoJson(solicitud, respuesta, nuevoUsuario => {
         leerAdmin((error, datos) => {
           if (error) return responderJson(respuesta, 500, { error: 'No se pudo leer la información administrativa.' });
-          const camposObligatorios = ['nombres', 'apellidos', 'direccion', 'correo', 'telefono', 'region', 'perfil'];
+          const camposObligatorios = ['nombres', 'apellidos', 'ubicacion', 'departamento', 'provincia', 'distrito', 'correoPersonal', 'correoFise', 'telefono'];
           const incompleto = camposObligatorios.some(campo => !String(nuevoUsuario[campo] || '').trim());
           if (incompleto) return responderJson(respuesta, 400, { error: 'Complete todos los campos obligatorios.' });
-          const correo = String(nuevoUsuario.correo).trim().toLowerCase();
-          if (datos.usuarios.some(usuario => usuario.correo.toLowerCase() === correo)) {
-            return responderJson(respuesta, 409, { error: 'Ya existe un usuario con ese correo.' });
+          const programas = Array.isArray(nuevoUsuario.programas) ? nuevoUsuario.programas.map(valor => String(valor).trim()).filter(Boolean) : [];
+          if (!programas.length) return responderJson(respuesta, 400, { error: 'Seleccione al menos un programa o proyecto.' });
+          const correoPersonal = String(nuevoUsuario.correoPersonal).trim().toLowerCase();
+          const correoFise = String(nuevoUsuario.correoFise).trim().toLowerCase();
+          if (datos.usuarios.some(usuario => String(usuario.correoFise || usuario.correo).toLowerCase() === correoFise)) {
+            return responderJson(respuesta, 409, { error: 'Ya existe un usuario con ese correo FISE.' });
           }
           const usuario = {
             id: `USR-${String(Date.now()).slice(-8)}`,
             nombres: String(nuevoUsuario.nombres).trim(),
             apellidos: String(nuevoUsuario.apellidos).trim(),
-            direccion: String(nuevoUsuario.direccion).trim(),
-            correo,
+            direccion: String(nuevoUsuario.ubicacion).trim(),
+            ubicacion: String(nuevoUsuario.ubicacion).trim(),
+            departamento: String(nuevoUsuario.departamento).trim(),
+            provincia: String(nuevoUsuario.provincia).trim(),
+            distrito: String(nuevoUsuario.distrito).trim(),
+            correo: correoFise,
+            correoPersonal,
+            correoFise,
+            programas,
             telefono: String(nuevoUsuario.telefono).trim(),
-            region: String(nuevoUsuario.region).trim(),
-            perfil: String(nuevoUsuario.perfil).trim(),
-            claveConfigurada: Boolean(String(nuevoUsuario.contrasena || '').trim()),
+            region: String(nuevoUsuario.departamento).trim(),
+            perfil: programas.join(', '),
+            claveConfigurada: true,
             estado: 'Habilitado',
             creado: new Date().toISOString()
           };

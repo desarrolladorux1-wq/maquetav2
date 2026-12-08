@@ -163,6 +163,24 @@ body :where(.boton-secundario, .restablecer-filtros-general, .acciones-filtros-g
 body button { font-family: inherit; }
 body button:hover { filter: brightness(1.08); }
 
+/* Dashboard SMS: todas las superficies se integran a Estilos Paulet oscuro. */
+html[data-tema="oscuro"] body:not(.pagina-acceso) .tablero-sms-admin {
+  border-color: #3a527c !important;
+  background: linear-gradient(145deg, #1b2d50 0%, #101d36 100%) !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) .rejilla-sms-admin {
+  background: #101b31 !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-sms-admin,
+html[data-tema="oscuro"] body:not(.pagina-acceso) .grafico-linea-sms,
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-sms-admin > header {
+  color: #edf4ff !important;
+  border-color: #334c76 !important;
+  background: #091329 !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-sms-admin :is(h3,b) { color: #f4f8ff !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-sms-admin :is(p,span) { color: #a9bfdc !important; }
+
 /* Superficies, paneles, tarjetas y graficas */
 body :where(.panel-derecho, .panel-derecho-gnv, .resumen-mapa-admin,
             .resumen-cabecera, .encabezado-resumen-gnv, .tarjeta-admin,

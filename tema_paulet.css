@@ -163,6 +163,23 @@ html[data-tema="paulet"] body:not(.pagina-acceso) .indicador-espacio-satcontrol 
 html[data-tema="paulet"] body:not(.pagina-acceso) .indicador-espacio-satcontrol b { color: #31455d !important; }
 html[data-tema="paulet"] body:not(.pagina-acceso) .indicador-espacio-satcontrol i { background: #dce8ef !important; }
 
+/* Dashboard SMS: evita que las superficies heredadas del tema oscuro afecten la vista FISE. */
+html[data-tema="paulet"] body:not(.pagina-acceso) :is(.tablero-sms-admin,.kpis-sms-admin,.kpi-sms,.rejilla-sms-admin,.panel-sms-admin) {
+  color: #17263c !important;
+  border-color: #dbe6ee !important;
+  background: #fff !important;
+}
+html[data-tema="paulet"] body:not(.pagina-acceso) .rejilla-sms-admin { background: #f7fafc !important; }
+html[data-tema="paulet"] body:not(.pagina-acceso) .kpi-sms :is(span,strong) { color: #173f75 !important; }
+html[data-tema="paulet"] body:not(.pagina-acceso) .panel-sms-admin :is(h3,b) { color: #173f75 !important; }
+html[data-tema="paulet"] body:not(.pagina-acceso) .panel-sms-admin :is(p,span) { color: #6f8197 !important; }
+html[data-tema="paulet"] body:not(.pagina-acceso) .grafico-linea-sms { background: #fff !important; }
+html[data-tema="paulet"] body:not(.pagina-acceso) .panel-sms-admin > header {
+  color: #17263c !important;
+  border-bottom: 1px solid #e2ebf1 !important;
+  background: #fff !important;
+}
+
 /* MCTER: superficies, controles y contraste del tema PAULET. */
 html[data-tema="paulet"] body.pagina-mcter .filtros-mcter .campo-busqueda-mcter {
   color: #31455d !important;

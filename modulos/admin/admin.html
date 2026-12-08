@@ -27,30 +27,10 @@
 
       <div class="menu-contenido">
         <nav class="arbol-admin" aria-label="Opciones de Administración">
-          <section class="acordeon-admin" data-grupo-admin="proyectos">
-            <button class="cabecera-acordeon-admin" type="button" data-alternar-grupo="proyectos" aria-expanded="false">
-              <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2h9v11h-17z"/><path d="M3.5 9h17"/></svg></span>
-              <span>Proyectos</span><i aria-hidden="true"></i>
-            </button>
-            <div class="contenido-acordeon-admin">
-              <a class="opcion-arbol-admin" href="#satcontrol" data-vista="satcontrol" data-etiqueta="SATCONTROL">
-                <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5 9 3l6 2.5L20 3v15.5L15 21l-6-2.5L4 21z"/><path d="M9 3v15.5M15 5.5V21"/></svg></span>
-                <span>SATCONTROL</span>
-              </a>
-              <button class="opcion-arbol-admin" type="button" data-accion-admin="crear-proyecto">
-                <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></span>
-                <span>Crear proyecto</span>
-              </button>
-              <button class="opcion-arbol-admin" type="button" data-accion-admin="listar-proyectos">
-                <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 10h16M9 5v14"/></svg></span>
-                <span>Listar proyectos</span>
-              </button>
-              <button class="opcion-arbol-admin" type="button" data-accion-admin="eliminar-proyectos">
-                <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/></svg></span>
-                <span>Eliminar proyectos</span>
-              </button>
-            </div>
-          </section>
+          <a class="opcion-arbol-admin" href="#satcontrol" data-vista="satcontrol" data-etiqueta="SATCONTROL">
+            <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5 9 3l6 2.5L20 3v15.5L15 21l-6-2.5L4 21z"/><path d="M9 3v15.5M15 5.5V21"/></svg></span>
+            <span>SATCONTROL</span>
+          </a>
 
           <section class="acordeon-admin" data-grupo-admin="usuarios">
             <button class="cabecera-acordeon-admin" type="button" data-alternar-grupo="usuarios" aria-expanded="false">
@@ -65,6 +45,23 @@
               <button class="opcion-arbol-admin" type="button" data-accion-admin="listar-usuarios">
                 <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="7" cy="8" r="2.4"/><circle cx="16" cy="8" r="2.4"/><path d="M2.5 18c.4-3.2 1.9-4.8 4.5-4.8s4.1 1.6 4.5 4.8M11.5 18c.4-3.2 1.9-4.8 4.5-4.8s4.1 1.6 4.5 4.8"/></svg></span>
                 <span>Listar usuarios</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="acordeon-admin" data-grupo-admin="mensajeria">
+            <button class="cabecera-acordeon-admin" type="button" data-alternar-grupo="mensajeria" aria-expanded="false">
+              <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m5 7 7 6 7-6"/></svg></span>
+              <span>Mensajería</span><i aria-hidden="true"></i>
+            </button>
+            <div class="contenido-acordeon-admin">
+              <button class="opcion-arbol-admin" type="button" data-accion-mensajeria="sms">
+                <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
+                <span>SMS</span>
+              </button>
+              <button class="opcion-arbol-admin" type="button" data-accion-mensajeria="correo">
+                <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m5 7 7 6 7-6"/></svg></span>
+                <span>Correo</span>
               </button>
             </div>
           </section>
@@ -113,40 +110,6 @@
           </section>
         </div>
 
-        <section class="tarjeta-admin">
-          <header class="cabecera-tarjeta">
-            <div><span class="sobrelinea">PROYECTOS</span><h2>Portafolio activo</h2><p>Avance consolidado de las iniciativas registradas.</p></div>
-            <button class="boton-secundario" type="button" data-ir-vista="proyectos">Ver todos los proyectos</button>
-          </header>
-          <div class="proyectos-resumen" id="proyectosResumen"></div>
-        </section>
-      </section>
-
-      <section class="vista-admin" id="vistaProyectos" data-vista-contenido="proyectos" hidden>
-        <section class="tarjeta-admin listado-proyectos-admin">
-          <header class="cabecera-tarjeta cabecera-listado-proyectos">
-            <div><span class="sobrelinea">PROYECTOS</span><h2>Listar proyectos</h2><p>Consulte y administre las intervenciones registradas en la plataforma.</p></div>
-            <div class="acciones-listado-proyectos">
-              <button class="boton-secundario" type="button" id="exportarProyectosExcel">&#8595; Exportar a Excel</button>
-              <button class="boton-principal" type="button" id="botonNuevoProyecto">+ Crear proyecto</button>
-            </div>
-          </header>
-          <div class="busqueda-listado-proyectos">
-            <label for="buscarProyecto">Nombre</label>
-            <div class="campo-busqueda-proyecto"><span aria-hidden="true">&#128269;</span><input id="buscarProyecto" type="search" placeholder="Buscar..." autocomplete="off"></div>
-          </div>
-          <div class="tabla-scroll-proyectos">
-            <table class="tabla-proyectos-admin">
-              <thead><tr><th>Código</th><th>Nombre</th><th>Estado</th><th>Tipo de proyecto</th><th>Beneficiario(s)</th><th>Ver documento</th><th>Ver imagen</th><th>Acciones</th></tr></thead>
-              <tbody id="cuerpoProyectos"></tbody>
-            </table>
-          </div>
-          <footer class="paginacion-proyectos">
-            <button type="button" id="paginaProyectoAnterior">&#8249; Anterior</button>
-            <span id="paginaProyectoActual">Página 1 de 1</span>
-            <button type="button" id="paginaProyectoSiguiente">Siguiente &#8250;</button>
-          </footer>
-        </section>
       </section>
 
       <section class="vista-admin" id="vistaSatcontrol" data-vista-contenido="satcontrol" hidden>
@@ -279,22 +242,24 @@
         <section class="panel-usuario activo" id="panelCrearUsuario" data-panel-usuario="crear">
           <form class="tarjeta-admin formulario-usuario" id="formularioCrearUsuario">
             <header class="cabecera-tarjeta">
-              <div><span class="sobrelinea">NUEVA CUENTA</span><h2>Crear usuario</h2><p>Registre los datos personales y asigne un perfil de acceso.</p></div>
+              <div><span class="sobrelinea">NUEVA CUENTA</span><h2>Crear usuario</h2><p>Registre los datos personales y asigne uno o más programas o proyectos.</p></div>
               <span class="paso-formulario">01</span>
             </header>
             <div class="campos-usuario">
               <label><span>Nombres</span><input name="nombres" required autocomplete="given-name" placeholder="Ingrese los nombres"></label>
               <label><span>Apellidos</span><input name="apellidos" required autocomplete="family-name" placeholder="Ingrese los apellidos"></label>
               <label><span>Teléfono</span><input name="telefono" inputmode="numeric" pattern="[0-9]{9}" required autocomplete="tel" placeholder="9 dígitos"></label>
-              <label class="campo-ancho"><span>Dirección</span><input name="direccion" required autocomplete="street-address" placeholder="Ingrese la dirección"></label>
-              <label><span>Región</span><select name="region" required><option value="">Seleccione una región</option></select></label>
-              <label><span>Correo</span><input name="correo" type="email" required autocomplete="email" placeholder="usuario@correo.com"></label>
-              <label><span>Contraseña</span><span class="campo-clave"><input name="contrasena" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres"><button type="button" data-ver-clave aria-label="Mostrar contraseña">&#9673;</button></span></label>
-              <label><span>Perfil</span><select name="perfil" required><option value="">Seleccione un perfil de acceso</option></select><small>El perfil determina los permisos iniciales del usuario.</small></label>
+              <label><span>Departamento</span><select id="departamentoUsuario" name="departamento" required><option value="">Seleccione un departamento</option></select></label>
+              <label><span>Provincia</span><select id="provinciaUsuario" name="provincia" required disabled><option value="">Seleccione una provincia</option></select></label>
+              <label><span>Distrito</span><select id="distritoUsuario" name="distrito" required disabled><option value="">Seleccione un distrito</option></select></label>
+              <label class="ubicacion-usuario"><span>Ubicación</span><input name="ubicacion" required autocomplete="street-address" placeholder="Ingrese la ubicación o dirección"></label>
+              <label><span>Correo personal</span><input name="correoPersonal" type="email" required autocomplete="email" placeholder="usuario@correo.com"></label>
+              <label><span>Correo FISE</span><input name="correoFise" type="email" required autocomplete="email" placeholder="usuario@fise.gob.pe"></label>
+              <div class="selector-programas"><span>Programa / proyecto</span><details id="selectorProgramasUsuario"><summary><b id="textoProgramasUsuario">Seleccionar programas o proyectos</b><i aria-hidden="true"></i></summary><div id="programasUsuario" class="lista-programas-desplegable"></div></details><small id="ayudaProgramasUsuario">Seleccione uno o más módulos para asignarlos al usuario.</small></div>
             </div>
             <footer class="acciones-formulario">
               <button class="boton-secundario" type="reset">Limpiar</button>
-              <button class="boton-principal" type="submit"><span>&#43;</span> Crear usuario</button>
+              <button class="boton-principal" type="submit"><span>&#9993;</span> Enviar credenciales al usuario</button>
             </footer>
           </form>
         </section>
@@ -307,8 +272,8 @@
             </header>
             <form class="filtros-usuarios" id="filtrosUsuarios">
               <label class="buscar-usuario"><span class="sr-only">Buscar usuarios</span><b aria-hidden="true">&#128269;</b><input id="buscarUsuario" type="search" placeholder="Buscar por nombre, apellido o correo"></label>
-              <label><span class="sr-only">Perfil</span><select id="filtrarPerfil"><option value="">Todos los perfiles</option></select></label>
-              <label><span class="sr-only">Región</span><select id="filtrarRegion"><option value="">Todas las regiones</option></select></label>
+              <label><span class="sr-only">Programa / proyecto</span><select id="filtrarPerfil"><option value="">Todos los programas</option></select></label>
+              <label><span class="sr-only">Departamento</span><select id="filtrarRegion"><option value="">Todos los departamentos</option></select></label>
               <label><span class="sr-only">Estado</span><select id="filtrarEstado"><option value="">Todos los estados</option><option>Habilitado</option><option>Deshabilitado</option></select></label>
               <button class="boton-secundario" type="reset">Restablecer</button>
             </form>
@@ -318,9 +283,14 @@
                   <tr>
                     <th><button type="button" data-orden="nombres">Nombre <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="apellidos">Apellido <span>&#8645;</span></button></th>
-                    <th><button type="button" data-orden="correo">Correo <span>&#8645;</span></button></th>
-                    <th><button type="button" data-orden="region">Región <span>&#8645;</span></button></th>
-                    <th><button type="button" data-orden="perfil">Perfil <span>&#8645;</span></button></th>
+                    <th><button type="button" data-orden="telefono">Teléfono <span>&#8645;</span></button></th>
+                    <th><button type="button" data-orden="departamento">Departamento <span>&#8645;</span></button></th>
+                    <th><button type="button" data-orden="provincia">Provincia <span>&#8645;</span></button></th>
+                    <th><button type="button" data-orden="distrito">Distrito <span>&#8645;</span></button></th>
+                    <th><button type="button" data-orden="ubicacion">Ubicación <span>&#8645;</span></button></th>
+                    <th><button type="button" data-orden="correoPersonal">Correo personal <span>&#8645;</span></button></th>
+                    <th><button type="button" data-orden="correoFise">Correo FISE <span>&#8645;</span></button></th>
+                    <th><button type="button" data-orden="programas">Programa / proyecto <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="estado">Estado <span>&#8645;</span></button></th>
                     <th>Acciones</th>
                   </tr>
@@ -333,6 +303,27 @@
               <div><button type="button" id="paginaAnterior">&#8249; Anterior</button><span id="paginasUsuarios"></span><button type="button" id="paginaSiguiente">Siguiente &#8250;</button></div>
             </footer>
           </section>
+        </section>
+      </section>
+
+      <section class="vista-admin vista-sms-admin" id="vistaSms" data-vista-contenido="sms" hidden>
+        <section class="tarjeta-admin tablero-sms-admin">
+          <div class="acciones-sms-admin">
+            <button class="boton-principal" type="button" id="botonSmsMasivos">▣ Envíos masivos</button>
+          </div>
+          <div class="kpis-sms-admin">
+            <article class="kpi-sms restante"><span>Mensajes restantes</span><strong>0</strong><i aria-hidden="true">✉</i></article>
+            <article class="kpi-sms enviados"><span>Mensajes enviados</span><strong>0</strong><i aria-hidden="true">✓</i></article>
+            <article class="kpi-sms fallidos"><span>Mensajes fallidos</span><strong>0</strong><i aria-hidden="true">!</i></article>
+            <article class="kpi-sms bloqueados"><span>Lista negra</span><strong>0</strong><i aria-hidden="true">×</i></article>
+          </div>
+          <div class="rejilla-sms-admin">
+            <section class="panel-sms-admin grafico-sms-admin">
+              <header><div><h3>Mensajes enviados por día</h3><p>Historial del período seleccionado.</p></div><div class="rango-fechas-sms"><input type="date" aria-label="Fecha de inicio"><span>—</span><input type="date" aria-label="Fecha de fin"></div></header>
+              <div class="grafico-linea-sms" role="img" aria-label="Gráfico sin mensajes enviados durante el período"><span>Sin envíos registrados en el período seleccionado.</span><svg viewBox="0 0 860 270" aria-hidden="true"><path class="lineas-grafico-sms" d="M55 38H830M55 96H830M55 154H830M55 212H830M55 38V212"/><path class="linea-datos-sms" d="M55 212 L210 212 L365 212 L520 212 L675 212 L830 212"/><g class="etiquetas-eje-sms"><text x="48" y="234">Lun</text><text x="203" y="234">Mar</text><text x="358" y="234">Mié</text><text x="513" y="234">Jue</text><text x="668" y="234">Vie</text><text x="815" y="234">Sáb</text></g></svg></div>
+            </section>
+            <aside class="panel-sms-admin estado-sms-admin"><header><h3>Estado de envío</h3><p>Resumen de las campañas SMS.</p></header><div class="estado-sms-vacio"><i>✓</i><b>Sin actividad por ahora</b><span>Los resultados de las campañas aparecerán aquí.</span></div></aside>
+          </div>
         </section>
       </section>
     </main>
