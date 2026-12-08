@@ -180,6 +180,19 @@ html[data-tema="paulet"] body:not(.pagina-acceso) .panel-sms-admin > header {
   background: #fff !important;
 }
 
+/* Dashboard general: las tarjetas no deben conservar superficies del tema oscuro. */
+html[data-tema="paulet"] body:not(.pagina-acceso) .contenido-admin .sobrelinea { color: #2d5fa6 !important; }
+html[data-tema="paulet"] body:not(.pagina-acceso) :is(.kpi-admin,.grafica-dashboard,.barras-dashboard,.estado-dashboard,.estado-registros-dashboard) {
+  color: #17263c !important;
+  border-color: #dbe6ee !important;
+  background: #fff !important;
+}
+html[data-tema="paulet"] body:not(.pagina-acceso) .kpi-admin :is(span,strong,small) { color: #173f75 !important; }
+html[data-tema="paulet"] body:not(.pagina-acceso) .kpi-admin small { color: #6f8197 !important; }
+html[data-tema="paulet"] body:not(.pagina-acceso) :is(.barra-dashboard,.estado-registro-dashboard) { color: #526278 !important; }
+html[data-tema="paulet"] body:not(.pagina-acceso) :is(.barra-dashboard strong,.estado-registro-dashboard strong,.leyenda-dashboard b) { color: #173f75 !important; }
+html[data-tema="paulet"] body:not(.pagina-acceso) :is(.barra-dashboard i,.estado-registro-dashboard i) { background: #e7eef4 !important; }
+
 /* MCTER: superficies, controles y contraste del tema PAULET. */
 html[data-tema="paulet"] body.pagina-mcter .filtros-mcter .campo-busqueda-mcter {
   color: #31455d !important;

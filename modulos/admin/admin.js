@@ -39,7 +39,7 @@
     ]
   };
   const TITULOS_VISTA = {
-    inicio: ['Administración de Plataforma', 'Control centralizado de proyectos, módulos, información geográfica y usuarios.'],
+    inicio: ['Dashboard general', 'Resumen simple de indicadores, módulos y actividad de toda la plataforma.'],
     proyectos: ['Proyectos', 'Estructura transversal para organizar programas, módulos y equipos responsables.'],
     satcontrol: ['SATCONTROL centralizado', ''],
     modulo: ['SATCONTROL del módulo', 'Vista operativa integrada sin abandonar el entorno de Administración.'],
@@ -141,28 +141,21 @@
   const HERRAMIENTAS_ESPECIALES_ADMIN = {
     'vale-fise': [],
     'ahorro-gnv': [
-      { id: 'ia-gnv', icono: 'IA', nombre: 'Validación documental IA', detalle: 'Revisar DNI, TIV, firmas y alteraciones' },
-      { id: 'liquidaciones-gnv', icono: 'S/', nombre: 'Liquidaciones y firma', detalle: 'Firma digital individual o por lotes' },
+      { id: 'ia-gnv', icono: 'IA', nombre: 'Validación documental IA', detalle: 'Revisar DNI, TIV, firmas y alteraciones' }
     ],
     fotovoltaico: [
-      { id: 'dger-fotovoltaico', icono: 'XL', nombre: 'Procesamiento DGER', detalle: 'Morosidad, IGV, cargos RER y reporte técnico' },
-      { id: 'nuevo-fotovoltaico', icono: '+', nombre: 'Nuevo punto fotovoltaico', detalle: 'Capturar coordenadas y ficha técnica' }
+      { id: 'dger-fotovoltaico', icono: 'XL', nombre: 'Procesamiento DGER', detalle: 'Morosidad, IGV, cargos RER y reporte técnico' }
     ],
     'electricidad-al-toque': [
       { id: 'ficef-eat', icono: '✓', nombre: 'Validar Anexo 4 · FICEF', detalle: 'Cruzar suministros, coordenadas e inconsistencias' },
-      { id: 'nuevo-eat', icono: '+', nombre: 'Nuevo punto EAT', detalle: 'Registrar punto y enviarlo a supervisión' }
+      { id: 'expediente-eat', icono: '↑', nombre: 'Carga de beneficiarios', detalle: 'Adjuntar expediente y documentación del beneficiario' }
     ],
-    masificacion: [
-      { id: 'liquidaciones-masificacion', icono: 'VNR', nombre: 'Liquidaciones', detalle: 'Vincular partidas Excel con objetos GIS' },
-      { id: 'informes-masificacion', icono: 'DOC', nombre: 'Informes técnicos', detalle: 'Generar documentos Word y PDF' }
-    ],
+    masificacion: [],
     mcter: [
-      { id: 'dger-mcter', icono: 'XL', nombre: 'Procesamiento DGER', detalle: 'Procesar resoluciones y cargos RER' },
-      { id: 'nuevo-mcter', icono: '+', nombre: 'Nuevo punto MCTER', detalle: 'Registrar ficha técnica para supervisión' }
+      { id: 'dger-mcter', icono: 'XL', nombre: 'Procesamiento DGER', detalle: 'Procesar resoluciones y cargos RER' }
     ],
     bonogas: [
-      { id: 'ia-bonogas', icono: 'IA', nombre: 'Validación inteligente', detalle: 'Revisar documentos y fotografías con IA' },
-      { id: 'liquidaciones-bonogas', icono: 'S/', nombre: 'Liquidaciones BonoGas', detalle: 'Calcular liquidación y orden de pago' }
+      { id: 'ia-bonogas', icono: 'IA', nombre: 'Validación inteligente', detalle: 'Revisar documentos y fotografías con IA' }
     ]
   };
   const PORTALES_HERRAMIENTAS_ADMIN = {
@@ -361,6 +354,7 @@
 
   async function iniciar() {
     try {
+      $('.boton-mis-apps')?.remove();
       estado.datos = await cargarDatos();
       estado.capasModuloActivas = new Set(estado.datos.modulos.map(modulo => modulo.id));
       estado.capasDetalleActivas = new Map(estado.datos.modulos.map(modulo => [modulo.id, new Set(obtenerNombresCapas(modulo.id))]));
@@ -477,10 +471,36 @@
   function recuperarUsuariosLocales(usuariosBase) {
     try {
       const locales = JSON.parse(localStorage.getItem('paulet_admin_usuarios') || 'null');
-      return Array.isArray(locales) ? locales : usuariosBase;
+      return completarDatosUsuarios(Array.isArray(locales) ? locales : usuariosBase);
     } catch {
-      return usuariosBase;
+      return completarDatosUsuarios(usuariosBase);
     }
+  }
+
+  function completarDatosUsuarios(usuarios) {
+    const ubicaciones = [
+      ['Amazonas', 'Chachapoyas', 'Chachapoyas'], ['Lima', 'Lima', 'Miraflores'],
+      ['Arequipa', 'Arequipa', 'Yanahuara'], ['Cusco', 'Cusco', 'San Sebastián']
+    ];
+    const programas = ['Vale FISE', 'Ahorro GNV', 'BonoGas', 'Electricidad al Toque', 'Fotovoltaico', 'MCTER'];
+    const tipos = ['Operativo', 'Coordinador', 'Director'];
+    return usuarios.map((usuario, indice) => {
+      const [departamento, provincia, distrito] = ubicaciones[indice % ubicaciones.length];
+      const nombreCorreo = normalizar(`${usuario.nombres}.${usuario.apellidos}`).replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '');
+      return {
+        ...usuario,
+        departamento: usuario.departamento || usuario.region || departamento,
+        provincia: usuario.provincia || provincia,
+        distrito: usuario.distrito || distrito,
+        ubicacion: usuario.ubicacion || usuario.direccion || `${distrito}, ${provincia}`,
+        correoPersonal: usuario.correoPersonal || usuario.correo || `${nombreCorreo}@correo.com`,
+        correoFise: usuario.correoFise || `${nombreCorreo}@fise.gob.pe`,
+        programas: Array.isArray(usuario.programas) && usuario.programas.length ? usuario.programas : [programas[indice % programas.length]],
+        tipoUsuario: usuario.tipoUsuario || tipos[indice % tipos.length],
+        espacioAsignado: usuario.espacioAsignado || [5, 10, 20, 50][indice % 4],
+        unidadEspacio: usuario.unidadEspacio || (indice % 3 === 0 ? 'MB' : 'GB')
+      };
+    });
   }
 
   function guardarUsuariosLocales() {
@@ -596,19 +616,36 @@
       <article class="kpi-admin" style="--kpi-color:${color}">
         <span>${titulo}</span><strong>${valor}</strong><small>${detalle}</small>
       </article>`).join('');
-    $('#contadorModulos').textContent = `${estado.datos.modulos.length} módulos`;
-    $('#rejillaModulos').innerHTML = estado.datos.modulos.map(modulo => `
-      <a class="tarjeta-modulo" href="${textoSeguro(modulo.ruta)}" style="--color-modulo:${modulo.color}">
-        <i>${ICONOS_MODULO[modulo.id] || 'MD'}</i>
-        <span><b>${textoSeguro(modulo.nombre)}</b><small>${textoSeguro(modulo.descripcion)}</small></span>
-        <em>→</em>
-      </a>`).join('');
-    $('#listaActividad').innerHTML = [
-      ['✓', 'Servicios disponibles', `${estado.datos.modulos.length} módulos conectados`],
-      ['⌖', 'Registros geográficos', `${estado.datos.registrosGeograficos.length} muestras integradas`],
-      ['◇', 'Proyectos en ejecución', `${estado.datos.proyectos.filter(p => p.estado === 'En ejecución').length} iniciativas activas`],
-      ['◎', 'Cuentas deshabilitadas', `${estado.usuarios.filter(u => u.estado === 'Deshabilitado').length} requieren revisión`]
-    ].map(([icono, titulo, detalle]) => `<div class="actividad-item"><i>${icono}</i><span><b>${titulo}</b><small>${detalle}</small></span></div>`).join('');
+    const conteoModulos = estado.datos.modulos.map(modulo => ({
+      ...modulo,
+      cantidad: estado.datos.registrosGeograficos.filter(registro => registro.modulo === modulo.id).length
+    }));
+    const maximo = Math.max(1, ...conteoModulos.map(modulo => modulo.cantidad));
+    $('#dashboardRegistrosModulo').innerHTML = conteoModulos.map(modulo => `
+      <div class="barra-dashboard"><span>${textoSeguro(modulo.nombre)}</span><i><b style="width:${(modulo.cantidad / maximo) * 100}%;background:${textoSeguro(modulo.color)}"></b></i><strong>${modulo.cantidad}</strong></div>
+    `).join('');
+    const usuariosHabilitados = estado.usuarios.filter(usuario => usuario.estado === 'Habilitado').length;
+    const deshabilitados = estado.usuarios.length - usuariosHabilitados;
+    const porcentaje = estado.usuarios.length ? Math.round((usuariosHabilitados / estado.usuarios.length) * 100) : 0;
+    $('#dashboardEstadoUsuarios').innerHTML = `
+      <div class="donut-dashboard" style="--porcentaje:${porcentaje}%"><b>${porcentaje}%</b><span>habilitados</span></div>
+      <div class="leyenda-dashboard"><span><i class="habilitado"></i>Habilitados <b>${usuariosHabilitados}</b></span><span><i class="deshabilitado"></i>Deshabilitados <b>${deshabilitados}</b></span></div>`;
+    const agruparRegistros = campo => estado.datos.registrosGeograficos.reduce((grupos, registro) => {
+      const clave = registro[campo] || 'Sin información';
+      grupos[clave] = (grupos[clave] || 0) + 1;
+      return grupos;
+    }, {});
+    const departamentos = Object.entries(agruparRegistros('departamento')).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const maxDepartamentos = Math.max(1, ...departamentos.map(([, cantidad]) => cantidad));
+    $('#dashboardRegistrosDepartamento').innerHTML = departamentos.map(([nombre, cantidad]) => `
+      <div class="barra-dashboard"><span>${textoSeguro(nombre)}</span><i><b style="width:${(cantidad / maxDepartamentos) * 100}%;background:#6c89cf"></b></i><strong>${cantidad}</strong></div>
+    `).join('');
+    const tiposUsuario = ['Operativo', 'Coordinador', 'Director'].map(tipo => [tipo, estado.usuarios.filter(usuario => usuario.tipoUsuario === tipo).length]);
+    const maxTipos = Math.max(1, ...tiposUsuario.map(([, cantidad]) => cantidad));
+    const coloresTipo = ['#5baeca', '#8065c6', '#e0a845'];
+    $('#dashboardTiposUsuarios').innerHTML = tiposUsuario.map(([nombre, cantidad], indice) => `
+      <div class="estado-registro-dashboard"><span>${textoSeguro(nombre)}</span><i><b style="width:${(cantidad / maxTipos) * 100}%;background:${coloresTipo[indice]}"></b></i><strong>${cantidad}</strong></div>
+    `).join('');
   }
 
   function plantillaProyectoMini(proyecto) {
@@ -1367,7 +1404,8 @@
       id: `USR-${String(Date.now()).slice(-8)}`,
       nombres: datos.nombres.trim(), apellidos: datos.apellidos.trim(), direccion: datos.ubicacion.trim(), ubicacion: datos.ubicacion.trim(),
       departamento: datos.departamento, provincia: datos.provincia, distrito: datos.distrito, region: datos.departamento,
-      correo: correoFise, correoPersonal, correoFise, programas: datos.programas, perfil: datos.programas.join(', '), telefono: datos.telefono.trim(),
+      correo: correoFise, correoPersonal, correoFise, programas: datos.programas, perfil: datos.programas.join(', '), telefono: datos.telefono.trim(), tipoUsuario: datos.tipoUsuario,
+      espacioAsignado: datos.espacioAsignado, unidadEspacio: datos.unidadEspacio,
       claveConfigurada: true, estado: 'Habilitado', creado: new Date().toISOString()
     };
   }
@@ -1404,17 +1442,19 @@
         <td><span class="usuario-identidad"><i class="usuario-avatar">${textoSeguro(iniciales)}</i><b>${textoSeguro(usuario.nombres)}</b></span></td>
         <td>${textoSeguro(usuario.apellidos)}</td>
         <td>${textoSeguro(usuario.telefono)}</td>
+        <td>${textoSeguro(usuario.tipoUsuario || '—')}</td>
         <td>${textoSeguro(usuario.departamento || usuario.region || '—')}</td>
         <td>${textoSeguro(usuario.provincia || '—')}</td>
         <td>${textoSeguro(usuario.distrito || '—')}</td>
         <td>${textoSeguro(ubicacionUsuario(usuario))}</td>
         <td>${textoSeguro(usuario.correoPersonal || '—')}</td>
         <td>${textoSeguro(usuario.correoFise || usuario.correo)}</td>
+        <td>${textoSeguro(usuario.espacioAsignado ? `${usuario.espacioAsignado} ${usuario.unidadEspacio || 'MB'}` : '—')}</td>
         <td><span class="etiqueta-perfil">${textoSeguro(programasUsuario(usuario).join(', '))}</span></td>
         <td><span class="estado-usuario ${habilitado ? 'habilitado' : 'deshabilitado'}">${textoSeguro(usuario.estado)}</span></td>
         <td><button class="accion-estado ${habilitado ? 'deshabilitar' : 'habilitar'}" type="button" data-alternar-usuario="${usuario.id}">${habilitado ? 'Deshabilitar' : 'Habilitar'}</button></td>
       </tr>`;
-    }).join('') : '<tr><td colspan="12">No se encontraron usuarios con los filtros seleccionados.</td></tr>';
+    }).join('') : '<tr><td colspan="14">No se encontraron usuarios con los filtros seleccionados.</td></tr>';
     $('#contadorUsuarios').textContent = `${estado.usuariosFiltrados.length} usuarios`;
     $('#totalUsuariosPestana').textContent = estado.usuarios.length;
     const fin = Math.min(inicio + estado.porPagina, estado.usuariosFiltrados.length);
@@ -2105,6 +2145,7 @@
 
   let temporizadorPortalHerramienta = null;
   let observadorPortalHerramienta = null;
+  let observadorTamanoPortal = null;
 
   function abrirPortalHerramienta(herramienta, modulo, configuracion) {
     cerrarModal('modalHerramientaModulo');
@@ -2112,7 +2153,10 @@
     const marco = $('#iframePortalHerramienta');
     const cargando = $('#cargandoPortalHerramienta');
     modal.classList.toggle('es-fragmento', !!configuracion.fragmento);
+    modal.classList.toggle('sin-contenedor', !configuracion.fragmento);
     modal.querySelector('section').classList.remove('cargado');
+    modal.querySelector('section').style.removeProperty('width');
+    modal.querySelector('section').style.removeProperty('height');
     $('#moduloPortalHerramienta').textContent = modulo.nombre;
     $('#tituloPortalHerramienta').textContent = herramienta.nombre;
     cargando.hidden = false;
@@ -2175,7 +2219,11 @@
   function aislarObjetivoPortal(documento, objetivo, configuracion, herramienta, modulo) {
     const marco = $('#iframePortalHerramienta');
     const seccionPortal = $('#modalPortalHerramienta > section');
+    documento.documentElement.style.setProperty('background', 'transparent', 'important');
+    documento.body.style.setProperty('background', 'transparent', 'important');
+    documento.body.style.setProperty('background-color', 'transparent', 'important');
     objetivo.classList.add('objetivo-portal-admin');
+    if (!configuracion.fragmento && objetivo.tagName !== 'DIALOG') objetivo.classList.add('portal-modal-simple');
     if (configuracion.fragmento) {
       const contenedor = documento.createElement('main');
       contenedor.className = 'fragmento-portal-admin objetivo-portal-admin';
@@ -2186,13 +2234,18 @@
     const estilo = documento.createElement('style');
     estilo.dataset.portalAdmin = 'true';
     estilo.textContent = `
-      html,body{margin:0!important;min-height:100%!important;background:transparent!important}
+      html,body{margin:0!important;min-height:100%!important;background:transparent!important;background-color:transparent!important}
+      html::before,html::after,body::before,body::after{display:none!important;content:none!important;background:transparent!important}
       body{overflow:auto!important;padding:0!important}
       body> :not(.objetivo-portal-admin):not(script):not(style):not(link){display:none!important}
       .objetivo-portal-admin{box-sizing:border-box!important}
       .fragmento-portal-admin{width:100%!important;min-height:100vh!important;padding:22px!important;background:#eef4f8!important}
       .fragmento-portal-admin>*{display:block!important;position:relative!important;inset:auto!important;width:min(1100px,100%)!important;max-width:none!important;margin:0 auto!important}
       dialog.objetivo-portal-admin,[role="dialog"].objetivo-portal-admin{max-width:calc(100vw - 24px)!important}
+      .portal-modal-simple{position:relative!important;inset:auto!important;width:100%!important;height:100%!important;min-height:100%!important;display:grid!important;place-items:center!important;padding:12px!important;overflow:auto!important;background:transparent!important;background-color:transparent!important}
+      .portal-modal-simple>.fondo-modal-mcter,.portal-modal-simple>.fondo-modal{display:none!important}
+      .portal-modal-simple>section{position:relative!important;inset:auto!important;align-self:center!important;width:min(980px,100%)!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 32px)!important;margin:auto!important}
+      .portal-modal-simple>section>.modal-cuerpo-gnv{height:auto!important;min-height:0!important;max-height:calc(100dvh - 152px)!important}
     `;
     documento.head.appendChild(estilo);
     $('#cargandoPortalHerramienta').hidden = true;
@@ -2200,6 +2253,7 @@
     seccionPortal.classList.add('cargado');
     if (configuracion.fragmento) seccionPortal.classList.add('cargado-fragmento');
     else seccionPortal.classList.remove('cargado-fragmento');
+    ajustarPortalAlContenido(documento, objetivo, configuracion);
     if (objetivo.tagName === 'DIALOG') {
       if (!objetivo.open) objetivo.showModal();
       objetivo.addEventListener('close', cerrarPortalHerramienta, { once: true });
@@ -2210,6 +2264,23 @@
     });
     observadorPortalHerramienta.observe(objetivo, { attributes: true, attributeFilter: ['hidden', 'open'] });
     $('#estadoHerramienta').textContent = `${herramienta.nombre} · ${modulo.nombre}`;
+  }
+
+  function ajustarPortalAlContenido(documento, objetivo, configuracion) {
+    observadorTamanoPortal?.disconnect();
+    observadorTamanoPortal = null;
+    if (configuracion.fragmento) return;
+    const tarjeta = objetivo.querySelector(':scope > section') || objetivo;
+    const seccionPortal = $('#modalPortalHerramienta > section');
+    const ajustar = () => {
+      const caja = tarjeta.getBoundingClientRect();
+      if (caja.width < 120) return;
+      const ancho = Math.min(window.innerWidth - 24, Math.ceil(caja.width + 24));
+      const alto = Math.min(window.innerHeight - 32, Math.max(520, Math.round(window.innerHeight * .86)));
+      seccionPortal.style.width = `${ancho}px`;
+      seccionPortal.style.height = `${alto}px`;
+    };
+    documento.defaultView.requestAnimationFrame(ajustar);
   }
 
   function prepararRankingBonogasPortal(documento, modal) {
@@ -2242,7 +2313,9 @@
   function cerrarPortalHerramienta() {
     clearInterval(temporizadorPortalHerramienta);
     observadorPortalHerramienta?.disconnect();
+    observadorTamanoPortal?.disconnect();
     observadorPortalHerramienta = null;
+    observadorTamanoPortal = null;
     const modal = $('#modalPortalHerramienta');
     const marco = $('#iframePortalHerramienta');
     modal.hidden = true;
@@ -2250,6 +2323,8 @@
     marco.src = 'about:blank';
     marco.hidden = true;
     modal.querySelector('section').classList.remove('cargado', 'cargado-fragmento');
+    modal.querySelector('section').style.removeProperty('width');
+    modal.querySelector('section').style.removeProperty('height');
     if (!$$('.modal-admin:not([hidden])').length) document.body.style.overflow = '';
   }
 

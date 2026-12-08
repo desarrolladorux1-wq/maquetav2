@@ -247,6 +247,15 @@ body {
 .kpi-admin small { display: block; margin-top: 7px; color: var(--admin-secundario); font-size: .62rem; }
 
 .rejilla-inicio { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(260px, .72fr); gap: 15px; margin-bottom: 15px; }
+.rejilla-graficas-dashboard { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, .8fr); gap: 15px; }
+.rejilla-secundaria-dashboard { margin-top: 15px; }
+.grafica-dashboard { min-height: 375px; overflow: hidden; }
+.barras-dashboard { display: grid; gap: 17px; padding: 24px 22px; }
+.barra-dashboard { display: grid; grid-template-columns: minmax(115px, .7fr) minmax(130px, 1.5fr) 34px; gap: 12px; align-items: center; color: #526278; font-size: .64rem; font-weight: 800; }
+.barra-dashboard i { display: block; height: 11px; overflow: hidden; border-radius: 99px; background: #e7eef4; }.barra-dashboard i b { display: block; height: 100%; border-radius: inherit; }.barra-dashboard strong { color: #2e5572; text-align: right; font-size: .68rem; }
+.estado-dashboard { display: grid; justify-items: center; align-content: center; gap: 25px; min-height: 276px; padding: 25px; }.donut-dashboard { position: relative; display: grid; place-content: center; width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(#55b986 var(--porcentaje), #e8edf2 0); text-align: center; }.donut-dashboard::before { content: ""; position: absolute; inset: 18px; border-radius: inherit; background: #fff; }.donut-dashboard :is(b,span) { position: relative; z-index: 1; }.donut-dashboard b { color: #286f50; font-size: 1.25rem; }.donut-dashboard span { color: #6d7c90; font-size: .6rem; font-weight: 750; }.leyenda-dashboard { display: grid; gap: 10px; width: 100%; }.leyenda-dashboard span { display: flex; align-items: center; gap: 8px; color: #65758a; font-size: .65rem; font-weight: 750; }.leyenda-dashboard i { width: 10px; height: 10px; border-radius: 50%; }.leyenda-dashboard i.habilitado { background: #55b986; }.leyenda-dashboard i.deshabilitado { background: #d66a70; }.leyenda-dashboard b { margin-left: auto; color: #35465d; }
+.estado-registros-dashboard { display: grid; gap: 20px; padding: 32px 25px; }.estado-registro-dashboard { display: grid; grid-template-columns: minmax(95px, .8fr) minmax(110px, 1.3fr) 34px; gap: 10px; align-items: center; color: #607087; font-size: .65rem; font-weight: 800; }.estado-registro-dashboard i { height: 12px; overflow: hidden; border-radius: 99px; background: #e8eef3; }.estado-registro-dashboard i b { display: block; height: 100%; border-radius: inherit; }.estado-registro-dashboard strong { color: #344c66; text-align: right; }
+.grafica-compacta-dashboard .cabecera-tarjeta { min-height: 72px; padding: 13px 17px; }.grafica-compacta-dashboard .cabecera-tarjeta h2 { margin: 2px 0 0; font-size: .88rem; }.grafica-compacta-dashboard .cabecera-tarjeta .sobrelinea { font-size: .52rem; }.grafica-compacta-dashboard .estado-registros-dashboard { padding-top: 25px; }
 .tarjeta-admin {
   border: 1px solid var(--admin-borde);
   border-radius: 20px;
@@ -744,6 +753,9 @@ body:not(.vista-satcontrol-admin) .panel-herramientas-mapa { display: none !impo
 .campos-usuario .ubicacion-usuario { grid-column: 1 / -1; }
 .campos-usuario small { color: #8390a2; font-size: .54rem; font-weight: 500; }
 .selector-programas { display: grid; gap: 7px; color: #617087; font-size: .62rem; font-weight: 800; }
+.programa-tipo-usuario { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 15px; }
+.programa-tipo-usuario > label { display: grid; gap: 7px; color: #617087; font-size: .62rem; font-weight: 800; }
+.programa-tipo-usuario > label > span { letter-spacing: .04em; text-transform: uppercase; }
 .selector-programas > span { text-transform: uppercase; letter-spacing: .04em; }
 .selector-programas details { position: relative; }
 .selector-programas summary { display: flex; align-items: center; justify-content: space-between; min-height: 43px; padding: 0 13px; border: 1px solid #cfdcea; border-radius: 11px; color: #34435a; background: #f6f9fc; cursor: pointer; list-style: none; }
@@ -755,6 +767,10 @@ body:not(.vista-satcontrol-admin) .panel-herramientas-mapa { display: none !impo
 .lista-programas-desplegable label { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 7px; color: #43546c; font-size: .64rem; font-weight: 700; cursor: pointer; }
 .lista-programas-desplegable label:hover { background: #eef7fb; }
 .lista-programas-desplegable input { width: 15px; height: 15px; margin: 0; accent-color: #4a94b5; }
+.asignacion-espacio { display: grid; gap: 7px; color: #617087; font-size: .62rem; font-weight: 800; }
+.asignacion-espacio > span:first-child { letter-spacing: .04em; text-transform: uppercase; }
+.campo-espacio { display: grid; grid-template-columns: minmax(0, 1fr) 82px; gap: 7px; }
+.campo-espacio input, .campo-espacio select { min-width: 0; }
 .campo-clave { position: relative; }
 .campo-clave input { padding-right: 44px; }
 .campo-clave button { position: absolute; right: 5px; top: 5px; width: 32px; height: 32px; border: 0; border-radius: 8px; color: #63829b; background: #e9f1f6; }
@@ -785,17 +801,11 @@ body:not(.vista-satcontrol-admin) .panel-herramientas-mapa { display: none !impo
 .buscar-usuario b { position: absolute; top: 11px; left: 12px; color: #6d93aa; }
 .buscar-usuario input { padding-left: 35px; }
 .contenedor-tabla { width: 100%; overflow-x: auto; }
-.tabla-usuarios table { width: 100%; border-collapse: collapse; min-width: 1750px; table-layout: auto; }
+.tabla-usuarios table { width: 100%; border-collapse: collapse; min-width: 1600px; table-layout: fixed; }
 .tabla-usuarios th { height: 42px; padding: 0 12px; text-align: left; color: #5f7892; background: #edf4f8; font-size: .56rem; letter-spacing: .04em; text-transform: uppercase; }
 .tabla-usuarios th button { padding: 0; border: 0; color: inherit; background: none; font-size: inherit; font-weight: 850; text-transform: inherit; }
-.tabla-usuarios th:nth-child(1) { width: 11%; }
-.tabla-usuarios th:nth-child(2) { width: 13%; }
-.tabla-usuarios th:nth-child(3) { width: 20%; }
-.tabla-usuarios th:nth-child(4) { width: 10%; }
-.tabla-usuarios th:nth-child(5) { width: 23%; }
-.tabla-usuarios th:nth-child(6) { width: 11%; }
-.tabla-usuarios th:nth-child(7) { width: 12%; }
-.tabla-usuarios td { padding: 11px 12px; border-bottom: 1px solid #e2eaf1; color: #324159; font-size: .61rem; vertical-align: middle; overflow-wrap: anywhere; }
+.tabla-usuarios th:nth-child(1) { width: 7%; }.tabla-usuarios th:nth-child(2) { width: 8%; }.tabla-usuarios th:nth-child(3) { width: 6%; }.tabla-usuarios th:nth-child(4) { width: 6%; }.tabla-usuarios th:nth-child(5) { width: 6%; }.tabla-usuarios th:nth-child(6) { width: 6%; }.tabla-usuarios th:nth-child(7) { width: 6%; }.tabla-usuarios th:nth-child(8) { width: 9%; }.tabla-usuarios th:nth-child(9) { width: 9%; }.tabla-usuarios th:nth-child(10) { width: 9%; }.tabla-usuarios th:nth-child(11) { width: 7%; }.tabla-usuarios th:nth-child(12) { width: 9%; }.tabla-usuarios th:nth-child(13) { width: 6%; }.tabla-usuarios th:nth-child(14) { width: 6%; }
+.tabla-usuarios td { padding: 10px 9px; border-bottom: 1px solid #e2eaf1; color: #324159; font-size: .61rem; vertical-align: middle; overflow-wrap: anywhere; }
 .tabla-usuarios tbody tr:hover { background: #f7fafc; }
 .usuario-identidad { display: flex; gap: 9px; align-items: center; }
 .usuario-avatar { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; color: #397d9c; background: #e5f2f7; font-size: .57rem; font-weight: 900; }
@@ -1166,6 +1176,18 @@ body:not(.vista-satcontrol-admin) .panel-herramientas-mapa { display: none !impo
   border-color: transparent;
   box-shadow: none;
 }
+.modal-portal-herramienta.sin-contenedor { padding: 0; }
+.modal-portal-herramienta.sin-contenedor > section.cargado:not(.cargado-fragmento) {
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+.modal-portal-herramienta.sin-contenedor > .fondo-modal {
+  background: rgba(8, 18, 38, .28);
+  backdrop-filter: blur(9px) saturate(.82);
+}
 #iframePortalHerramienta {
   width: 100%;
   height: 100%;
@@ -1253,6 +1275,7 @@ body:not(.vista-satcontrol-admin) .panel-herramientas-mapa { display: none !impo
   .campos-usuario { grid-template-columns: 1fr; padding-inline: 15px; }
   .campos-usuario .campo-ancho { grid-column: auto; }
   .campos-usuario .ubicacion-usuario { grid-column: auto; }
+  .programa-tipo-usuario { grid-column: auto; grid-template-columns: 1fr; }
   .filtros-usuarios { grid-template-columns: 1fr; }
   .buscar-usuario { grid-column: auto; }
   .paginacion-tabla { align-items: flex-start; flex-direction: column; }

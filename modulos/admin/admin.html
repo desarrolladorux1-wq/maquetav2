@@ -31,6 +31,10 @@
             <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5 9 3l6 2.5L20 3v15.5L15 21l-6-2.5L4 21z"/><path d="M9 3v15.5M15 5.5V21"/></svg></span>
             <span>SATCONTROL</span>
           </a>
+          <a class="opcion-arbol-admin" href="#inicio" data-vista="inicio" data-etiqueta="Dashboard">
+            <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10h4v10H4ZM10 20V4h4v16h-4ZM16 20v-7h4v7h-4Z"/><path d="M3 20h18"/></svg></span>
+            <span>Dashboard</span>
+          </a>
 
           <section class="acordeon-admin" data-grupo-admin="usuarios">
             <button class="cabecera-acordeon-admin" type="button" data-alternar-grupo="usuarios" aria-expanded="false">
@@ -58,10 +62,6 @@
               <button class="opcion-arbol-admin" type="button" data-accion-mensajeria="sms">
                 <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span>
                 <span>SMS</span>
-              </button>
-              <button class="opcion-arbol-admin" type="button" data-accion-mensajeria="correo">
-                <span class="icono-arbol-admin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="m5 7 7 6 7-6"/></svg></span>
-                <span>Correo</span>
               </button>
             </div>
           </section>
@@ -93,20 +93,24 @@
       <section class="vista-admin activa" id="vistaInicio" data-vista-contenido="inicio">
         <div class="kpis-admin" id="kpisAdmin"></div>
 
-        <div class="rejilla-inicio">
-          <section class="tarjeta-admin tarjeta-modulos">
-            <header class="cabecera-tarjeta">
-              <div><span class="sobrelinea">ACCESO TRANSVERSAL</span><h2>Módulos de la plataforma</h2><p>Acceda directamente a cada panel operativo.</p></div>
-              <span class="contador-etiqueta" id="contadorModulos">0 módulos</span>
-            </header>
-            <div class="rejilla-modulos" id="rejillaModulos"></div>
+        <div class="rejilla-graficas-dashboard">
+          <section class="tarjeta-admin grafica-dashboard">
+            <header class="cabecera-tarjeta"><div><span class="sobrelinea">COBERTURA OPERATIVA</span><h2>Registros por módulo</h2><p>Distribución de registros integrados en la plataforma.</p></div></header>
+            <div class="barras-dashboard" id="dashboardRegistrosModulo"></div>
           </section>
-
-          <section class="tarjeta-admin actividad-admin">
-            <header class="cabecera-tarjeta">
-              <div><span class="sobrelinea">ACTIVIDAD</span><h2>Estado general</h2><p>Resumen de administración y control.</p></div>
-            </header>
-            <div class="lista-actividad" id="listaActividad"></div>
+          <section class="tarjeta-admin grafica-dashboard grafica-estado-dashboard">
+            <header class="cabecera-tarjeta"><div><span class="sobrelinea">USUARIOS</span><h2>Estado de cuentas</h2><p>Resumen de cuentas habilitadas y deshabilitadas.</p></div></header>
+            <div class="estado-dashboard" id="dashboardEstadoUsuarios"></div>
+          </section>
+        </div>
+        <div class="rejilla-graficas-dashboard rejilla-secundaria-dashboard">
+          <section class="tarjeta-admin grafica-dashboard">
+            <header class="cabecera-tarjeta"><div><span class="sobrelinea">COBERTURA TERRITORIAL</span><h2>Registros por departamento</h2><p>Principales departamentos según los registros disponibles.</p></div></header>
+            <div class="barras-dashboard" id="dashboardRegistrosDepartamento"></div>
+          </section>
+          <section class="tarjeta-admin grafica-dashboard grafica-estado-dashboard grafica-compacta-dashboard">
+            <header class="cabecera-tarjeta"><div><span class="sobrelinea">USUARIOS</span><h2>Usuarios por tipo</h2></div></header>
+            <div class="estado-registros-dashboard" id="dashboardTiposUsuarios"></div>
           </section>
         </div>
 
@@ -255,7 +259,11 @@
               <label class="ubicacion-usuario"><span>Ubicación</span><input name="ubicacion" required autocomplete="street-address" placeholder="Ingrese la ubicación o dirección"></label>
               <label><span>Correo personal</span><input name="correoPersonal" type="email" required autocomplete="email" placeholder="usuario@correo.com"></label>
               <label><span>Correo FISE</span><input name="correoFise" type="email" required autocomplete="email" placeholder="usuario@fise.gob.pe"></label>
-              <div class="selector-programas"><span>Programa / proyecto</span><details id="selectorProgramasUsuario"><summary><b id="textoProgramasUsuario">Seleccionar programas o proyectos</b><i aria-hidden="true"></i></summary><div id="programasUsuario" class="lista-programas-desplegable"></div></details><small id="ayudaProgramasUsuario">Seleccione uno o más módulos para asignarlos al usuario.</small></div>
+              <div class="programa-tipo-usuario">
+                <div class="selector-programas"><span>Programa / proyecto</span><details id="selectorProgramasUsuario"><summary><b id="textoProgramasUsuario">Seleccionar programas o proyectos</b><i aria-hidden="true"></i></summary><div id="programasUsuario" class="lista-programas-desplegable"></div></details><small id="ayudaProgramasUsuario">Seleccione uno o más módulos para asignarlos al usuario.</small></div>
+                <label><span>Tipo de usuario</span><select name="tipoUsuario" required><option value="">Seleccione un tipo</option><option>Operativo</option><option>Coordinador</option><option>Director</option></select></label>
+              </div>
+              <label class="asignacion-espacio"><span>Asignación de espacio</span><span class="campo-espacio"><input name="espacioAsignado" type="number" min="1" required inputmode="decimal" placeholder="Ej. 5"><select name="unidadEspacio" aria-label="Unidad de espacio"><option>MB</option><option>GB</option></select></span></label>
             </div>
             <footer class="acciones-formulario">
               <button class="boton-secundario" type="reset">Limpiar</button>
@@ -284,12 +292,14 @@
                     <th><button type="button" data-orden="nombres">Nombre <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="apellidos">Apellido <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="telefono">Teléfono <span>&#8645;</span></button></th>
+                    <th><button type="button" data-orden="tipoUsuario">Tipo de usuario <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="departamento">Departamento <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="provincia">Provincia <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="distrito">Distrito <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="ubicacion">Ubicación <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="correoPersonal">Correo personal <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="correoFise">Correo FISE <span>&#8645;</span></button></th>
+                    <th><button type="button" data-orden="espacioAsignado">Espacio asignado <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="programas">Programa / proyecto <span>&#8645;</span></button></th>
                     <th><button type="button" data-orden="estado">Estado <span>&#8645;</span></button></th>
                     <th>Acciones</th>
@@ -308,9 +318,6 @@
 
       <section class="vista-admin vista-sms-admin" id="vistaSms" data-vista-contenido="sms" hidden>
         <section class="tarjeta-admin tablero-sms-admin">
-          <div class="acciones-sms-admin">
-            <button class="boton-principal" type="button" id="botonSmsMasivos">▣ Envíos masivos</button>
-          </div>
           <div class="kpis-sms-admin">
             <article class="kpi-sms restante"><span>Mensajes restantes</span><strong>0</strong><i aria-hidden="true">✉</i></article>
             <article class="kpi-sms enviados"><span>Mensajes enviados</span><strong>0</strong><i aria-hidden="true">✓</i></article>

@@ -700,7 +700,7 @@ input {
 .perfil-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
 .perfil-campos .campo-completo { grid-column: 1 / -1; }
 .perfil-bloque label { display: grid; gap: 6px; color: #63728a; font-size: .62rem; font-weight: 800; }
-.perfil-bloque input {
+.perfil-bloque input, .perfil-bloque select {
   min-width: 0;
   height: 42px;
   padding: 0 12px;
@@ -713,7 +713,7 @@ input {
   font-size: .68rem;
   font-weight: 650;
 }
-.perfil-bloque input:focus { border-color: #55a6c5; box-shadow: 0 0 0 3px rgba(85, 166, 197, .14); background: #fff; }
+.perfil-bloque input:focus, .perfil-bloque select:focus { border-color: #55a6c5; box-shadow: 0 0 0 3px rgba(85, 166, 197, .14); background: #fff; }
 .perfil-claves { display: grid; gap: 11px; }
 .perfil-claves label > span { position: relative; display: block; }
 .perfil-claves input { width: 100%; padding-right: 44px; }
@@ -793,8 +793,8 @@ body.perfil-abierto { overflow: hidden; }
 .vista-perfil-pagina .perfil-bloque { padding: 18px; border-color: #3d5685; color: #eef4ff; background: #1b2949; box-shadow: 0 8px 22px rgba(0, 0, 0, .14); }
 .vista-perfil-pagina .perfil-bloque h3 { color: #fff; }
 .vista-perfil-pagina .perfil-bloque p, .vista-perfil-pagina .perfil-bloque label { color: #c7d9f6; }
-.vista-perfil-pagina .perfil-bloque input { color: #f4f8ff; border-color: #476192; background: #101b35; }
-.vista-perfil-pagina .perfil-bloque input:focus { border-color: #64bde0; background: #132241; }
+.vista-perfil-pagina .perfil-bloque :is(input,select) { color: #f4f8ff; border-color: #476192; background: #101b35; }
+.vista-perfil-pagina .perfil-bloque :is(input,select):focus { border-color: #64bde0; background: #132241; }
 .vista-perfil-pagina .perfil-bloque-titulo > span { color: #bcecff; background: #244a70; }
 .vista-perfil-pagina .perfil-claves button { color: #bad0f2; }
 .vista-perfil-pagina .perfil-claves button.activo { color: #e9f7ff; background: #285878; }

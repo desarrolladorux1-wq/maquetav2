@@ -64,7 +64,7 @@ function startServer(port = 3100) {
       leerCuerpoJson(solicitud, respuesta, nuevoUsuario => {
         leerAdmin((error, datos) => {
           if (error) return responderJson(respuesta, 500, { error: 'No se pudo leer la información administrativa.' });
-          const camposObligatorios = ['nombres', 'apellidos', 'ubicacion', 'departamento', 'provincia', 'distrito', 'correoPersonal', 'correoFise', 'telefono'];
+          const camposObligatorios = ['nombres', 'apellidos', 'ubicacion', 'departamento', 'provincia', 'distrito', 'correoPersonal', 'correoFise', 'telefono', 'tipoUsuario', 'espacioAsignado', 'unidadEspacio'];
           const incompleto = camposObligatorios.some(campo => !String(nuevoUsuario[campo] || '').trim());
           if (incompleto) return responderJson(respuesta, 400, { error: 'Complete todos los campos obligatorios.' });
           const programas = Array.isArray(nuevoUsuario.programas) ? nuevoUsuario.programas.map(valor => String(valor).trim()).filter(Boolean) : [];
@@ -87,6 +87,9 @@ function startServer(port = 3100) {
             correoPersonal,
             correoFise,
             programas,
+            tipoUsuario: String(nuevoUsuario.tipoUsuario).trim(),
+            espacioAsignado: String(nuevoUsuario.espacioAsignado).trim(),
+            unidadEspacio: String(nuevoUsuario.unidadEspacio).trim(),
             telefono: String(nuevoUsuario.telefono).trim(),
             region: String(nuevoUsuario.departamento).trim(),
             perfil: programas.join(', '),

@@ -476,9 +476,17 @@ window.addEventListener('load', function () {
           <div class="perfil-campos">
             <label>Nombres<input name="nombres" value="Renzo"></label>
             <label>Apellidos<input name="apellidos" value="Vicente Castro"></label>
-            <label class="campo-completo">Dirección<input name="direccion" value="CALLE UNIVERSIDAD 303"></label>
-            <label>Correo<input name="correo" type="email" value="renzovcastro1998@gmail.com"></label>
+            <label>Tipo de usuario<select name="tipoUsuario"><option>Operativo</option><option selected>Coordinador</option><option>Director</option></select></label>
             <label>Teléfono<input name="telefono" type="tel" value="989765433"></label>
+            <label>Departamento<input name="departamento" value="Lima"></label>
+            <label>Provincia<input name="provincia" value="Lima"></label>
+            <label>Distrito<input name="distrito" value="Miraflores"></label>
+            <label class="campo-completo">Ubicación<input name="ubicacion" value="Calle Universidad 303"></label>
+            <label>Correo personal<input name="correoPersonal" type="email" value="renzovcastro1998@gmail.com"></label>
+            <label>Correo FISE<input name="correoFise" type="email" value="renzo.castro@fise.gob.pe"></label>
+            <label class="campo-completo">Programa / proyecto<input name="programas" value="Vale FISE, Ahorro GNV" readonly></label>
+            <label>Espacio asignado<input name="espacioAsignado" type="number" value="10"></label>
+            <label>Unidad de espacio<select name="unidadEspacio"><option>MB</option><option selected>GB</option></select></label>
           </div>
           <button class="boton-guardar-perfil" type="submit">Guardar cambios</button>
         </form>

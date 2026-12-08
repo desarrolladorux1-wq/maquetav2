@@ -181,6 +181,82 @@ html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-sms-admin > header {
 html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-sms-admin :is(h3,b) { color: #f4f8ff !important; }
 html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-sms-admin :is(p,span) { color: #a9bfdc !important; }
 
+/* Administración de usuarios: elimina superficies claras en Estilos Paulet oscuro. */
+html[data-tema="oscuro"] body:not(.pagina-acceso) :is(.pestanas-usuarios,.acciones-formulario,.estado-plataforma) {
+  color: #eaf2ff !important;
+  border-color: #3b5480 !important;
+  background: #152544 !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) .pestanas-usuarios button { color: #c9d8ef !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .selector-programas summary,
+html[data-tema="oscuro"] body:not(.pagina-acceso) .selector-programas details[open] summary,
+html[data-tema="oscuro"] body:not(.pagina-acceso) .lista-programas-desplegable {
+  color: #eaf2ff !important;
+  border-color: #46618e !important;
+  background: #1b2c4d !important;
+  box-shadow: 0 -12px 24px rgba(1, 7, 19, .34) !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) .lista-programas-desplegable label { color: #dce8fa !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .lista-programas-desplegable label:hover { background: #29436d !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .grafica-dashboard :is(.barra-dashboard,strong,.leyenda-dashboard b) { color: #e7f1ff !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .barra-dashboard { color: #b7cce7 !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .barra-dashboard i { background: #253a5f !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .donut-dashboard::before { background: #101d36 !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .donut-dashboard span,
+html[data-tema="oscuro"] body:not(.pagina-acceso) .leyenda-dashboard span { color: #b7cce7 !important; }
+
+/* Herramientas de SATCONTROL: contraste completo para Estilos Paulet oscuro. */
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-herramientas-mapa,
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-herramientas-mapa > header,
+html[data-tema="oscuro"] body:not(.pagina-acceso) .grupos-herramientas,
+html[data-tema="oscuro"] body:not(.pagina-acceso) .grupos-herramientas section,
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-herramientas-mapa > footer {
+  color: #eaf2ff !important;
+  border-color: #3a527c !important;
+  background: #111d35 !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) .selector-modulo-herramientas {
+  border-color: #3a527c !important;
+  background: #162644 !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) :is(.selector-modulo-herramientas select,.selector-modulo-herramientas > button) {
+  color: #edf4ff !important;
+  border-color: #48638f !important;
+  background: #1d3154 !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) :is(.panel-herramientas-mapa h3,.grupos-herramientas h4,.fila-herramientas-modulo > h4,.fila-herramientas-modulo .lista-herramientas-modulo button b) { color: #f3f7ff !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-herramientas-mapa :is(.sobrelinea,.selector-modulo-herramientas label,.selector-modulo-herramientas > b,.panel-herramientas-mapa > footer) { color: #a9c6e7 !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .fila-herramientas-modulo { border-color: #2e466f !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .fila-herramientas-modulo.activa { background: #182b4c !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .fila-herramientas-modulo .lista-herramientas-modulo button {
+  color: #edf4ff !important;
+  border-color: #3d5681 !important;
+  background: #1b2d4c !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) .fila-herramientas-modulo .lista-herramientas-modulo button:hover,
+html[data-tema="oscuro"] body:not(.pagina-acceso) .fila-herramientas-modulo .lista-herramientas-modulo button.activa { background: #29466f !important; }
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-herramientas-mapa > header button,
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-herramientas-mapa > footer .boton-limpiar-mapa {
+  color: #dce9fb !important;
+  border-color: #3d5681 !important;
+  background: #203858 !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-herramientas-mapa > header button:hover {
+  color: #fff !important;
+  background: #2c4b77 !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-herramientas-mapa.compacto .grupo-herramientas-admin-rapidas {
+  border-color: #3a527c !important;
+  background: #111d35 !important;
+  box-shadow: 0 12px 28px rgba(1, 7, 19, .42) !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-herramientas-mapa.compacto .grupo-herramientas-admin-rapidas button {
+  color: #dce9fb !important;
+  border-color: #3d5681 !important;
+  background: #1b2d4c !important;
+}
+html[data-tema="oscuro"] body:not(.pagina-acceso) .panel-herramientas-mapa.compacto .grupo-herramientas-admin-rapidas button span { color: #dce9fb !important; }
+
 /* Superficies, paneles, tarjetas y graficas */
 body :where(.panel-derecho, .panel-derecho-gnv, .resumen-mapa-admin,
             .resumen-cabecera, .encabezado-resumen-gnv, .tarjeta-admin,
