@@ -244,9 +244,10 @@
         </div>
 
         <section class="panel-usuario activo" id="panelCrearUsuario" data-panel-usuario="crear">
+          <div id="anclaFormularioUsuario"></div>
           <form class="tarjeta-admin formulario-usuario" id="formularioCrearUsuario">
             <header class="cabecera-tarjeta">
-              <div><span class="sobrelinea">NUEVA CUENTA</span><h2>Crear usuario</h2><p>Registre los datos personales y asigne uno o más programas o proyectos.</p></div>
+              <div><span class="sobrelinea" id="etiquetaFormularioUsuario">NUEVA CUENTA</span><h2 id="tituloFormularioUsuario">Crear usuario</h2><p id="descripcionFormularioUsuario">Registre los datos personales y asigne uno o más programas o proyectos.</p></div>
               <span class="paso-formulario">01</span>
             </header>
             <div class="campos-usuario">
@@ -267,7 +268,7 @@
             </div>
             <footer class="acciones-formulario">
               <button class="boton-secundario" type="reset">Limpiar</button>
-              <button class="boton-principal" type="submit"><span>&#9993;</span> Enviar credenciales al usuario</button>
+              <button class="boton-principal" id="guardarUsuario" type="submit"><span>&#9993;</span> Enviar credenciales al usuario</button>
             </footer>
           </form>
         </section>
@@ -334,6 +335,14 @@
         </section>
       </section>
     </main>
+  </div>
+
+  <div class="modal-admin modal-editar-usuario" id="modalEditarUsuario" hidden>
+    <button class="fondo-modal" type="button" data-cerrar-modal="modalEditarUsuario" aria-label="Cerrar"></button>
+    <section role="dialog" aria-modal="true" aria-labelledby="tituloFormularioUsuario">
+      <button class="cerrar-edicion-usuario" type="button" data-cerrar-modal="modalEditarUsuario" aria-label="Cerrar">×</button>
+      <div id="contenedorEdicionUsuario"></div>
+    </section>
   </div>
 
   <div class="modal-admin" id="modalProyecto" hidden>

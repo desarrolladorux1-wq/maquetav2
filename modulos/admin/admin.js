@@ -825,7 +825,10 @@
     prepararFormularioProyecto();
     $$('[data-cerrar-modal]').forEach(boton => boton.addEventListener('click', () => cerrarModal(boton.dataset.cerrarModal)));
     $('#formularioCrearUsuario').addEventListener('submit', crearUsuario);
-    $('#formularioCrearUsuario').addEventListener('reset', () => setTimeout(actualizarProvinciasUsuario));
+    $('#formularioCrearUsuario').addEventListener('reset', () => setTimeout(() => {
+      actualizarProvinciasUsuario();
+      if ($('#formularioCrearUsuario').dataset.editandoModal !== 'true') restablecerModoCreacionUsuario();
+    }));
     $('#departamentoUsuario').addEventListener('change', actualizarProvinciasUsuario);
     $('#provinciaUsuario').addEventListener('change', actualizarDistritosUsuario);
     $('#filtrosUsuarios').addEventListener('input', () => { estado.paginaUsuarios = 1; renderizarUsuarios(); });
@@ -835,8 +838,10 @@
     $('#paginaAnterior').addEventListener('click', () => cambiarPaginaUsuarios(-1));
     $('#paginaSiguiente').addEventListener('click', () => cambiarPaginaUsuarios(1));
     $('#cuerpoUsuarios').addEventListener('click', evento => {
-      const boton = evento.target.closest('[data-alternar-usuario]');
-      if (boton) alternarEstadoUsuario(boton.dataset.alternarUsuario);
+      const botonEstado = evento.target.closest('[data-alternar-usuario]');
+      const botonEditar = evento.target.closest('[data-editar-usuario]');
+      if (botonEstado) alternarEstadoUsuario(botonEstado.dataset.alternarUsuario);
+      if (botonEditar) abrirEdicionUsuario(botonEditar.dataset.editarUsuario);
     });
     $('#botonColapsarFiltros').addEventListener('click', alternarFiltrosMapa);
     $('#botonAlternarResumenAdmin').addEventListener('click', alternarResumenAdmin);
@@ -1362,8 +1367,11 @@
     boton.disabled = true;
     boton.textContent = 'Guardando…';
     try {
+      const idEdicion = evento.currentTarget.dataset.editarId;
       let usuario;
-      if (location.protocol.startsWith('http')) {
+      if (idEdicion) {
+        usuario = await actualizarUsuario(idEdicion, datosUsuario);
+      } else if (location.protocol.startsWith('http')) {
         try {
           const respuesta = await fetch('/api/admin/usuarios', {
             method: 'POST',
@@ -1381,13 +1389,16 @@
       } else {
         usuario = crearUsuarioLocal(datosUsuario);
       }
-      estado.usuarios.unshift(usuario);
+      if (idEdicion) estado.usuarios = estado.usuarios.map(item => item.id === idEdicion ? usuario : item);
+      else estado.usuarios.unshift(usuario);
       guardarUsuariosLocales();
       evento.currentTarget.reset();
+      restablecerModoCreacionUsuario();
+      if (idEdicion) cerrarModal('modalEditarUsuario');
       renderizarInicio();
       renderizarUsuarios();
       cambiarPestanaUsuarios('lista');
-      notificar(`Usuario ${usuario.nombres} ${usuario.apellidos} creado correctamente.`, 'exito');
+      notificar(`Usuario ${usuario.nombres} ${idEdicion ? 'actualizado' : 'creado'} correctamente.`, 'exito');
     } catch (error) {
       notificar(error.message, 'error');
     } finally {
@@ -1452,7 +1463,10 @@
         <td>${textoSeguro(usuario.espacioAsignado ? `${usuario.espacioAsignado} ${usuario.unidadEspacio || 'MB'}` : '—')}</td>
         <td><span class="etiqueta-perfil">${textoSeguro(programasUsuario(usuario).join(', '))}</span></td>
         <td><span class="estado-usuario ${habilitado ? 'habilitado' : 'deshabilitado'}">${textoSeguro(usuario.estado)}</span></td>
-        <td><button class="accion-estado ${habilitado ? 'deshabilitar' : 'habilitar'}" type="button" data-alternar-usuario="${usuario.id}">${habilitado ? 'Deshabilitar' : 'Habilitar'}</button></td>
+        <td><div class="acciones-usuario">
+          <button class="accion-icono-usuario editar" type="button" data-editar-usuario="${usuario.id}" title="Modificar usuario" aria-label="Modificar usuario">${iconoEditarUsuario()}</button>
+          <button class="accion-icono-usuario ${habilitado ? 'deshabilitar' : 'habilitar'}" type="button" data-alternar-usuario="${usuario.id}" title="${habilitado ? 'Deshabilitar usuario' : 'Habilitar usuario'}" aria-label="${habilitado ? 'Deshabilitar usuario' : 'Habilitar usuario'}">${iconoEstadoUsuario(habilitado)}</button>
+        </div></td>
       </tr>`;
     }).join('') : '<tr><td colspan="14">No se encontraron usuarios con los filtros seleccionados.</td></tr>';
     $('#contadorUsuarios').textContent = `${estado.usuariosFiltrados.length} usuarios`;
@@ -1478,6 +1492,83 @@
     return usuario.ubicacion || usuario.direccion || geografia;
   }
 
+  function iconoEditarUsuario() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.5-.8 4.3 4.3-.8L19 8.5 15.5 5 4 16.5Z"/><path d="m14.5 6 3.5 3.5"/></svg>';
+  }
+
+  function iconoEstadoUsuario(habilitado) {
+    return habilitado
+      ? '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>'
+      : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/><path d="M12 14v2"/></svg>';
+  }
+
+  function abrirEdicionUsuario(id) {
+    const usuario = estado.usuarios.find(item => item.id === id);
+    if (!usuario) return;
+    const formulario = $('#formularioCrearUsuario');
+    formulario.dataset.editandoModal = 'true';
+    formulario.reset();
+    formulario.dataset.editarId = id;
+    formulario.elements.nombres.value = usuario.nombres || '';
+    formulario.elements.apellidos.value = usuario.apellidos || '';
+    formulario.elements.telefono.value = usuario.telefono || '';
+    formulario.elements.departamento.value = usuario.departamento || usuario.region || '';
+    actualizarProvinciasUsuario();
+    formulario.elements.provincia.value = usuario.provincia || '';
+    actualizarDistritosUsuario();
+    formulario.elements.distrito.value = usuario.distrito || '';
+    formulario.elements.ubicacion.value = ubicacionUsuario(usuario);
+    formulario.elements.correoPersonal.value = usuario.correoPersonal || '';
+    formulario.elements.correoFise.value = usuario.correoFise || usuario.correo || '';
+    formulario.elements.tipoUsuario.value = usuario.tipoUsuario || '';
+    formulario.elements.espacioAsignado.value = usuario.espacioAsignado || '';
+    formulario.elements.unidadEspacio.value = usuario.unidadEspacio || 'MB';
+    const programas = new Set(programasUsuario(usuario));
+    $$('[name="programas"]').forEach(input => input.checked = programas.has(input.value));
+    actualizarTextoProgramasUsuario();
+    $('#etiquetaFormularioUsuario').textContent = 'EDICIÓN DE CUENTA';
+    $('#tituloFormularioUsuario').textContent = 'Modificar usuario';
+    $('#descripcionFormularioUsuario').textContent = 'Actualice los datos del usuario y guarde los cambios.';
+    $('#guardarUsuario').innerHTML = '<span>✎</span> Guardar cambios';
+    $('#contenedorEdicionUsuario').append(formulario);
+    abrirModal('modalEditarUsuario');
+  }
+
+  async function actualizarUsuario(id, datos) {
+    const existente = estado.usuarios.find(item => item.id === id);
+    if (!existente) throw new Error('Usuario no encontrado.');
+    const correoFise = datos.correoFise.trim().toLowerCase();
+    if (estado.usuarios.some(item => item.id !== id && String(item.correoFise || item.correo).toLowerCase() === correoFise)) throw new Error('Ya existe un usuario con ese correo FISE.');
+    const actualizado = {
+      ...existente,
+      nombres: datos.nombres.trim(), apellidos: datos.apellidos.trim(), telefono: datos.telefono.trim(),
+      departamento: datos.departamento, provincia: datos.provincia, distrito: datos.distrito, region: datos.departamento,
+      ubicacion: datos.ubicacion.trim(), direccion: datos.ubicacion.trim(), correoPersonal: datos.correoPersonal.trim().toLowerCase(),
+      correoFise, correo: correoFise, programas: datos.programas, perfil: datos.programas.join(', '),
+      tipoUsuario: datos.tipoUsuario, espacioAsignado: datos.espacioAsignado, unidadEspacio: datos.unidadEspacio
+    };
+    if (location.protocol.startsWith('http')) {
+      const respuesta = await fetch(`/api/admin/usuarios/${encodeURIComponent(id)}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(actualizado) });
+      if (respuesta.status !== 404) {
+        const resultado = await respuesta.json();
+        if (!respuesta.ok) throw new Error(resultado.error || 'No se pudo actualizar el usuario.');
+        return completarDatosUsuarios([resultado])[0];
+      }
+    }
+    return actualizado;
+  }
+
+  function restablecerModoCreacionUsuario() {
+    const formulario = $('#formularioCrearUsuario');
+    delete formulario.dataset.editarId;
+    delete formulario.dataset.editandoModal;
+    $('#etiquetaFormularioUsuario').textContent = 'NUEVA CUENTA';
+    $('#tituloFormularioUsuario').textContent = 'Crear usuario';
+    $('#descripcionFormularioUsuario').textContent = 'Registre los datos personales y asigne uno o más programas o proyectos.';
+    $('#guardarUsuario').innerHTML = '<span>✉</span> Enviar credenciales al usuario';
+    actualizarTextoProgramasUsuario();
+  }
+
   function ordenarUsuarios(campo) {
     if (estado.ordenUsuarios.campo === campo) estado.ordenUsuarios.direccion *= -1;
     else estado.ordenUsuarios = { campo, direccion: 1 };
@@ -1494,9 +1585,8 @@
     if (!usuario) return;
     const nuevoEstado = usuario.estado === 'Habilitado' ? 'Deshabilitado' : 'Habilitado';
     const anterior = usuario.estado;
-    usuario.estado = nuevoEstado;
-    renderizarUsuarios();
     try {
+      let usuarioActualizado = { ...usuario, estado: nuevoEstado };
       if (location.protocol.startsWith('http')) {
         const respuesta = await fetch(`/api/admin/usuarios/${encodeURIComponent(id)}`, {
           method: 'PATCH',
@@ -1506,9 +1596,12 @@
         if (respuesta.status !== 404) {
           const resultado = await respuesta.json();
           if (!respuesta.ok) throw new Error(resultado.error || 'No se pudo actualizar el usuario.');
+          usuarioActualizado = completarDatosUsuarios([resultado])[0];
         }
       }
+      Object.assign(usuario, usuarioActualizado, { estado: nuevoEstado });
       guardarUsuariosLocales();
+      renderizarUsuarios();
       renderizarInicio();
       notificar(`${usuario.nombres} ahora está ${nuevoEstado.toLowerCase()}.`, 'exito');
     } catch (error) {
@@ -2814,8 +2907,18 @@
   function cerrarModal(id) {
     const modal = $(`#${id}`);
     if (!modal) return;
+    if (id === 'modalEditarUsuario') devolverFormularioUsuario();
     modal.hidden = true;
     if (!$$('.modal-admin:not([hidden])').length) document.body.style.overflow = '';
+  }
+
+  function devolverFormularioUsuario() {
+    const formulario = $('#formularioCrearUsuario');
+    const ancla = $('#anclaFormularioUsuario');
+    if (!formulario || !ancla || formulario.parentElement !== $('#contenedorEdicionUsuario')) return;
+    formulario.reset();
+    ancla.after(formulario);
+    restablecerModoCreacionUsuario();
   }
 
   function notificar(mensaje, tipo = '') {

@@ -114,6 +114,39 @@ function startServer(port = 3100) {
           if (error) return responderJson(respuesta, 500, { error: 'No se pudo leer la información administrativa.' });
           const usuario = datos.usuarios.find(item => item.id === coincidenciaUsuario[1]);
           if (!usuario) return responderJson(respuesta, 404, { error: 'Usuario no encontrado.' });
+          const edicionCompleta = ['nombres', 'apellidos', 'ubicacion', 'departamento', 'provincia', 'distrito', 'correoPersonal', 'correoFise', 'telefono', 'tipoUsuario', 'espacioAsignado', 'unidadEspacio']
+            .some(campo => Object.prototype.hasOwnProperty.call(cambios, campo));
+          if (edicionCompleta) {
+            const camposObligatorios = ['nombres', 'apellidos', 'ubicacion', 'departamento', 'provincia', 'distrito', 'correoPersonal', 'correoFise', 'telefono', 'tipoUsuario', 'espacioAsignado', 'unidadEspacio'];
+            const incompleto = camposObligatorios.some(campo => !String(cambios[campo] || '').trim());
+            if (incompleto) return responderJson(respuesta, 400, { error: 'Complete todos los campos obligatorios.' });
+            const programas = Array.isArray(cambios.programas) ? cambios.programas.map(valor => String(valor).trim()).filter(Boolean) : [];
+            if (!programas.length) return responderJson(respuesta, 400, { error: 'Seleccione al menos un programa o proyecto.' });
+            const correoPersonal = String(cambios.correoPersonal).trim().toLowerCase();
+            const correoFise = String(cambios.correoFise).trim().toLowerCase();
+            if (datos.usuarios.some(item => item.id !== usuario.id && String(item.correoFise || item.correo).toLowerCase() === correoFise)) {
+              return responderJson(respuesta, 409, { error: 'Ya existe un usuario con ese correo FISE.' });
+            }
+            Object.assign(usuario, {
+              nombres: String(cambios.nombres).trim(),
+              apellidos: String(cambios.apellidos).trim(),
+              direccion: String(cambios.ubicacion).trim(),
+              ubicacion: String(cambios.ubicacion).trim(),
+              departamento: String(cambios.departamento).trim(),
+              provincia: String(cambios.provincia).trim(),
+              distrito: String(cambios.distrito).trim(),
+              correo: correoFise,
+              correoPersonal,
+              correoFise,
+              programas,
+              tipoUsuario: String(cambios.tipoUsuario).trim(),
+              espacioAsignado: String(cambios.espacioAsignado).trim(),
+              unidadEspacio: String(cambios.unidadEspacio).trim(),
+              telefono: String(cambios.telefono).trim(),
+              region: String(cambios.departamento).trim(),
+              perfil: programas.join(', ')
+            });
+          }
           if (cambios.estado && ['Habilitado', 'Deshabilitado'].includes(cambios.estado)) usuario.estado = cambios.estado;
           guardarAdmin(datos, errorGuardado => {
             if (errorGuardado) return responderJson(respuesta, 500, { error: 'No se pudo actualizar el usuario.' });

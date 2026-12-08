@@ -814,9 +814,16 @@ body:not(.vista-satcontrol-admin) .panel-herramientas-mapa { display: none !impo
 .estado-usuario::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .estado-usuario.habilitado { color: #318b5b; }
 .estado-usuario.deshabilitado { color: #be5159; }
-.accion-estado { min-width: 86px; height: 34px; border: 1px solid currentColor; border-radius: 9px; background: #fff; font-size: .58rem; font-weight: 850; }
-.accion-estado.habilitar { color: #328b5c; background: #f0faf4; }
-.accion-estado.deshabilitar { color: #b44b54; background: #fff5f5; }
+.acciones-usuario { display: flex; align-items: center; gap: 6px; }
+.accion-icono-usuario { width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border: 1px solid currentColor; border-radius: 9px; background: #fff; cursor: pointer; }
+.accion-icono-usuario svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.accion-icono-usuario.editar { color: #347d9d; background: #edf8fc; }
+.accion-icono-usuario.habilitar { color: #328b5c; background: #f0faf4; }
+.accion-icono-usuario.deshabilitar { color: #b44b54; background: #fff5f5; }
+.accion-icono-usuario:hover { filter: brightness(.96); transform: translateY(-1px); }
+.modal-editar-usuario > section { width: min(1060px, 100%); max-height: calc(100vh - 42px); }
+.modal-editar-usuario .formulario-usuario { border: 0; border-radius: 0; box-shadow: none; }
+.modal-editar-usuario .cerrar-edicion-usuario { position: absolute; z-index: 2; top: 17px; right: 20px; width: 38px; height: 38px; border: 0; border-radius: 11px; color: #52627a; background: #edf2f7; font-size: 1.25rem; cursor: pointer; }
 .paginacion-tabla { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 14px 20px; color: #75849a; font-size: .6rem; }
 .paginacion-tabla > div { display: flex; gap: 5px; }
 .paginacion-tabla button, #paginasUsuarios button { min-width: 34px; height: 34px; padding: 0 10px; border: 1px solid #cfdce8; border-radius: 9px; color: #596a80; background: #fff; font-size: .58rem; font-weight: 800; }
