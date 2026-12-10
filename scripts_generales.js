@@ -412,6 +412,7 @@ window.addEventListener('load', function () {
   const cerrarSesion = pieMenu.querySelector('.cerrar-sesion');
   if (cerrarSesion) cerrarSesion.querySelector('.menu-icono').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5"/><path d="m14 8 4 4-4 4M8 12h10"/></svg>';
   const esValeFise = location.pathname.toLowerCase().includes('vale-fise');
+  const esAdministrador = location.pathname.toLowerCase().includes('/admin/');
   const botonApps = document.createElement('button');
   botonApps.className = 'enlace-menu boton-mis-apps';
   botonApps.type = 'button';
@@ -467,13 +468,14 @@ window.addEventListener('load', function () {
         <div class="perfil-avatar" aria-hidden="true">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/><circle cx="12" cy="12" r="10"/></svg>
         </div>
-        <div><small>CUENTA DE USUARIO</small><h2 id="tituloPerfilUsuario">Mi perfil</h2><p>Administra tus datos, seguridad y apariencia.</p></div>
+        <div><small>${esAdministrador ? 'PLATAFORMA FISE' : 'CUENTA DE USUARIO'}</small><h2 id="tituloPerfilUsuario">${esAdministrador ? 'Cuenta institucional FISE' : 'Mi perfil'}</h2><p>${esAdministrador ? 'Administra el espacio y la seguridad de la cuenta institucional.' : 'Administra tus datos, seguridad y apariencia.'}</p></div>
         <button class="cerrar-modal-perfil" type="button" data-cerrar-perfil aria-label="Cerrar">×</button>
       </header>
       <div class="perfil-vista-secciones">
         <form class="perfil-bloque" id="formularioDatosPerfil">
-          <div class="perfil-bloque-titulo"><span>01</span><div><h3>Datos personales</h3><p>Información principal de tu cuenta.</p></div></div>
+          <div class="perfil-bloque-titulo"><span>01</span><div><h3>${esAdministrador ? 'Cuenta FISE' : 'Datos personales'}</h3><p>${esAdministrador ? 'Gestione el espacio asignado a la cuenta institucional.' : 'Información principal de tu cuenta.'}</p></div></div>
           <div class="perfil-campos">
+            ${esAdministrador ? '' : `
             <label>Nombres<input name="nombres" value="Renzo"></label>
             <label>Apellidos<input name="apellidos" value="Vicente Castro"></label>
             <label>Tipo de usuario<select name="tipoUsuario"><option>Operativo</option><option selected>Coordinador</option><option>Director</option></select></label>
@@ -485,10 +487,11 @@ window.addEventListener('load', function () {
             <label>Correo personal<input name="correoPersonal" type="email" value="renzovcastro1998@gmail.com"></label>
             <label>Correo FISE<input name="correoFise" type="email" value="renzo.castro@fise.gob.pe"></label>
             <label class="campo-completo">Programa / proyecto<input name="programas" value="Vale FISE, Ahorro GNV" readonly></label>
+            `}
             <label>Espacio asignado<input name="espacioAsignado" type="number" value="10"></label>
             <label>Unidad de espacio<select name="unidadEspacio"><option>MB</option><option selected>GB</option></select></label>
           </div>
-          <button class="boton-guardar-perfil" type="submit">Guardar cambios</button>
+          <button class="boton-guardar-perfil" type="submit">${esAdministrador ? 'Guardar configuración' : 'Guardar cambios'}</button>
         </form>
         <form class="perfil-bloque" id="formularioSeguridadPerfil">
           <div class="perfil-bloque-titulo"><span>02</span><div><h3>Seguridad</h3><p>Tu contraseña no se mostrará. Usa “Modificar contraseña” para actualizarla.</p></div></div>
@@ -540,7 +543,7 @@ window.addEventListener('load', function () {
   }));
   modal.querySelector('#formularioDatosPerfil').addEventListener('submit', function (evento) {
     evento.preventDefault();
-    mostrarMensaje('Datos personales guardados');
+    mostrarMensaje(esAdministrador ? 'Configuración de cuenta guardada' : 'Datos personales guardados');
   });
   modal.querySelector('#formularioSeguridadPerfil').addEventListener('submit', function (evento) {
     evento.preventDefault();
