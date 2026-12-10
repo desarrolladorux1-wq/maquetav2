@@ -779,14 +779,14 @@ body:not(.vista-satcontrol-admin) .panel-herramientas-mapa { display: none !impo
 .tabla-usuarios { width: 100%; overflow: hidden; }
 .tablero-sms-admin { overflow: hidden; }
 .acciones-sms-admin { display: flex; justify-content: flex-end; padding: 16px 19px; border-bottom: 1px solid #dce6ef; }
-.kpis-sms-admin { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid #dce6ef; }
+.kpis-sms-admin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #dce6ef; }
 .kpi-sms { position: relative; display: grid; justify-items: center; gap: 5px; min-height: 126px; padding: 21px 16px 16px; border-right: 1px solid #dce6ef; color: #33445c; text-align: center; }
 .kpi-sms:last-child { border-right: 0; }
 .kpi-sms span { font-size: .66rem; font-weight: 800; }
 .kpi-sms strong { font-size: 1.55rem; }
 .kpi-sms i { position: absolute; right: 28px; bottom: 45px; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; color: #fff; background: var(--sms-color); font-style: normal; font-size: 1.2rem; font-weight: 900; }
 .kpi-sms::after { content: ""; position: absolute; right: 20px; bottom: 31px; left: 20px; height: 2px; background: var(--sms-color); opacity: .8; }
-.kpi-sms.restante { --sms-color: #51aa66; }.kpi-sms.enviados { --sms-color: #56bdb8; }.kpi-sms.fallidos { --sms-color: #d64b42; }.kpi-sms.bloqueados { --sms-color: #9aa5b0; }
+.kpi-sms.restante { --sms-color: #51aa66; }.kpi-sms.enviados { --sms-color: #56bdb8; }.kpi-sms.fallidos { --sms-color: #d64b42; }
 .rejilla-sms-admin { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(280px, .85fr); gap: 18px; padding: 19px; background: #f7fafd; }
 .panel-sms-admin { min-height: 370px; border: 1px solid #dbe5ee; border-radius: 14px; background: #fff; box-shadow: 0 4px 12px rgba(35, 61, 91, .05); }
 .panel-sms-admin > header { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 16px 17px 10px; }
